@@ -1,0 +1,1670 @@
+/* ==========================================================================
+   Full Stack Developer ePortfolio — Main Stylesheet
+   CET138 Full Stack Development, Assignment 1
+   --------------------------------------------------------------------------
+   This file is the custom CSS layer that sits on top of Bootstrap 5.
+   Bootstrap is loaded first (via CDN in each HTML page), then this file
+   overrides and extends it. Load order matters: the file loaded last wins
+   when two rules have the same specificity.
+
+   Contents
+   1.  Design tokens (CSS custom properties)
+   2.  Dark / light theme definitions
+   3.  Base elements and typography
+   4.  Layout helpers
+   5.  Navigation bar
+   6.  Hero / page headers
+   7.  Cards and panels
+   8.  Code blocks
+   9.  Demo boxes (the interactive examples)
+   10. Buttons and controls
+   11. Section-specific demo styling
+   12. Footer
+   13. Animations and motion
+   14. Responsive breakpoints
+   15. Print styles
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   --------------------------------------------------------------------------
+   Custom properties (CSS variables) are declared once on :root and reused
+   everywhere. Changing one value here updates the whole site, which is why
+   professional projects define a token layer instead of hard-coding colours
+   into every rule.
+   ========================================================================== */
+
+:root {
+  /* --- Brand colours --- */
+  --brand-500: #4f46e5;        /* primary indigo  */
+  --brand-600: #4338ca;        /* darker, for hover states */
+  --brand-400: #6366f1;        /* lighter, for accents on dark */
+  --accent-500: #f59e0b;       /* amber, used sparingly for emphasis */
+  --accent-soft: #fbbf24;
+
+  /* --- Semantic colours (used by demos) --- */
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --info: #0ea5e9;
+
+  /* --- Typography scale --- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono",
+               Menlo, monospace;
+
+  --step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  --step-1:  clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+  --step-2:  clamp(1.5rem, 1.34rem + 0.8vw, 1.95rem);
+  --step-3:  clamp(1.9rem, 1.6rem + 1.5vw, 2.75rem);
+  --step-4:  clamp(2.3rem, 1.8rem + 2.5vw, 3.75rem);
+
+  /* --- Spacing scale (a consistent rhythm keeps the layout tidy) --- */
+  --space-xs: 0.5rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* --- Shape --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --border-width: 1px;
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --speed-fast: 150ms;
+  --speed: 280ms;
+  --speed-slow: 520ms;
+
+  /* --- Layout --- */
+  --nav-height: 68px;
+  --max-width: 1180px;
+}
+
+
+/* ==========================================================================
+   2. DARK / LIGHT THEME
+   --------------------------------------------------------------------------
+   The theme is driven by a data-theme attribute on <html>. JavaScript flips
+   that attribute and every colour below swaps over, because all colours are
+   read from these variables rather than written directly into the rules.
+   Light is the default so the site still looks right if JavaScript is off.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg:            #f5f7fb;
+  --bg-alt:        #eceff7;
+  --surface:       #ffffff;
+  --surface-2:     #f8fafc;
+  --surface-sunk:  #f1f5f9;
+  --border:        #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text:          #0f172a;
+  --text-muted:    #52607a;
+  --text-faint:    #8694ad;
+  --brand:         var(--brand-500);
+  --brand-contrast:#ffffff;
+  --code-bg:       #0f172a;
+  --code-text:     #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06),
+               0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07),
+               0 10px 20px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+  --glow: 0 0 0 1px rgba(79, 70, 229, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg:            #080c17;
+  --bg-alt:        #0d1322;
+  --surface:       #111827;
+  --surface-2:     #161f33;
+  --surface-sunk:  #0b1120;
+  --border:        #1f2a3f;
+  --border-strong: #2d3a52;
+  --text:          #e8edf6;
+  --text-muted:    #9aa8c0;
+  --text-faint:    #6b7a94;
+  --brand:         var(--brand-400);
+  --brand-contrast:#ffffff;
+  --code-bg:       #060a13;
+  --code-text:     #dbe3f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
+  --glow: 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+/* Smooth the swap so the theme toggle feels deliberate rather than jarring */
+body,
+.site-nav,
+.card-panel,
+.demo-box,
+.footer {
+  transition: background-color var(--speed) var(--ease),
+              border-color var(--speed) var(--ease),
+              color var(--speed) var(--ease);
+}
+
+
+/* ==========================================================================
+   3. BASE ELEMENTS AND TYPOGRAPHY
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* padding and border counted inside the width */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1rem); /* anchors clear the nav */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-top: 0;
+}
+
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); margin-bottom: var(--space-md); }
+h3 { font-size: var(--step-2); margin-bottom: var(--space-sm); }
+h4 { font-size: var(--step-1); margin-bottom: var(--space-xs); }
+
+p  { margin-top: 0; margin-bottom: var(--space-md); }
+
+a {
+  color: var(--brand);
+  text-decoration-color: color-mix(in srgb, var(--brand) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--speed-fast) var(--ease);
+}
+a:hover { color: var(--brand-600); }
+[data-theme="dark"] a:hover { color: var(--accent-soft); }
+
+strong { font-weight: 650; color: var(--text); }
+
+/* A visible focus ring is an accessibility requirement: keyboard users need
+   to see where they are. :focus-visible shows it for keyboard focus only. */
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: hidden until focused, lets keyboard users jump past the nav */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  z-index: 2000;
+  background: var(--brand);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--speed) var(--ease-out);
+}
+.skip-link:focus {
+  transform: translate(-50%, 0);
+  color: #fff;
+}
+
+/* Screen-reader-only text: present for assistive technology, invisible on
+   screen. Used to label icon-only controls. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ==========================================================================
+   4. LAYOUT HELPERS
+   ========================================================================== */
+
+.shell {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.section-block {
+  padding-block: var(--space-xl);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.section-block--tight { padding-block: var(--space-lg); }
+
+.band {
+  background: var(--bg-alt);
+  border-block: var(--border-width) solid var(--border);
+}
+
+/* Small uppercase label that sits above a heading */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px; height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+.lead {
+  font-size: var(--step-1);
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.measure { max-width: 70ch; }
+
+
+/* ==========================================================================
+   5. NAVIGATION BAR
+   --------------------------------------------------------------------------
+   Sticky translucent bar with a blur behind it. The Bootstrap navbar classes
+   handle the collapse behaviour on small screens; these rules restyle it.
+   ========================================================================== */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: var(--nav-height);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.site-nav .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 1.1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* The little gradient square in front of the site name */
+.brand-mark {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.site-nav .nav-link {
+  color: var(--text-muted);
+  font-weight: 550;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color var(--speed-fast) var(--ease),
+              background-color var(--speed-fast) var(--ease);
+}
+.site-nav .nav-link:hover {
+  color: var(--text);
+  background: var(--surface-sunk);
+}
+/* The current page is marked with aria-current="page" in the HTML, so the
+   styling and the accessibility information stay in sync. */
+.site-nav .nav-link[aria-current="page"] {
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.theme-toggle {
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all var(--speed-fast) var(--ease);
+}
+.theme-toggle:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.navbar-toggler {
+  border-color: var(--border);
+  padding: 0.45rem 0.6rem;
+}
+.navbar-toggler:focus { box-shadow: none; }
+
+
+/* ==========================================================================
+   6. HERO / PAGE HEADERS
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-2xl) var(--space-xl);
+  background:
+    radial-gradient(900px 420px at 15% -10%,
+      color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(700px 380px at 95% 10%,
+      color-mix(in srgb, var(--accent-500) 12%, transparent), transparent 70%),
+    var(--bg);
+}
+
+/* A faint grid behind the hero, drawn purely in CSS with two gradients */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.4;
+  mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.hero h1 {
+  max-width: 18ch;
+  margin-bottom: var(--space-md);
+}
+
+.hero .gradient-text {
+  /* Three stops rather than two: a direct indigo-to-amber blend passes
+     through a muddy brown in the middle, which is very visible when the
+     heading wraps onto a second line. The violet midpoint avoids it. */
+  background: linear-gradient(120deg,
+    var(--brand-500) 0%,
+    #a855f7 45%,
+    var(--accent-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smaller header used on the five topic pages */
+.page-head {
+  padding-block: var(--space-lg) var(--space-md);
+  border-bottom: var(--border-width) solid var(--border);
+  background:
+    radial-gradient(700px 300px at 10% -40%,
+      color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.breadcrumb-trail {
+  font-size: var(--step--1);
+  color: var(--text-faint);
+  margin-bottom: 0.5rem;
+}
+.breadcrumb-trail a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb-trail a:hover { color: var(--brand); }
+
+
+/* ==========================================================================
+   7. CARDS AND PANELS
+   ========================================================================== */
+
+.card-panel {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+
+/* Topic cards on the homepage lift slightly on hover. transform and
+   box-shadow are cheap to animate because they do not trigger layout. */
+.topic-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--speed) var(--ease-out),
+              box-shadow var(--speed) var(--ease-out),
+              border-color var(--speed) var(--ease);
+}
+.topic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  color: inherit;
+}
+.topic-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-500), var(--accent-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--speed) var(--ease-out);
+}
+.topic-card:hover::before { transform: scaleX(1); }
+
+.topic-card .topic-number {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.08em;
+}
+
+.topic-card h3 { margin-block: 0.6rem 0.5rem; font-size: var(--step-1); }
+.topic-card p  { color: var(--text-muted); font-size: var(--step--1); margin-bottom: 0.9rem; }
+
+.topic-card .go-link {
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.topic-card:hover .go-link { gap: 0.7rem; }
+.topic-card .go-link span { transition: all var(--speed) var(--ease-out); }
+
+/* Key-point list used throughout the topic pages */
+.key-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  display: grid;
+  gap: 0.65rem;
+}
+.key-list li {
+  position: relative;
+  padding-left: 1.85rem;
+  color: var(--text-muted);
+}
+.key-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.25rem; height: 1.25rem;
+  display: grid; place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  border-radius: 50%;
+}
+.key-list li strong { color: var(--text); }
+
+/* Definition table used for "term — meaning" reference lists */
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  margin-bottom: var(--space-md);
+}
+.term-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: var(--step--1);
+  color: var(--text-faint);
+  padding-bottom: 0.6rem;
+}
+.term-table th,
+.term-table td {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-bottom: var(--border-width) solid var(--border);
+  vertical-align: top;
+}
+.term-table thead th {
+  background: var(--surface-sunk);
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.term-table tbody tr:hover { background: var(--surface-2); }
+.term-table code { white-space: nowrap; }
+
+/* Callout box for notes and warnings */
+.callout {
+  border-left: 4px solid var(--brand);
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: var(--step--1);
+}
+.callout h4 { margin-bottom: 0.35rem; font-size: 1rem; }
+.callout p:last-child { margin-bottom: 0; }
+.callout--warn {
+  border-left-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 9%, var(--surface));
+}
+.callout--ok {
+  border-left-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 9%, var(--surface));
+}
+
+
+/* ==========================================================================
+   8. CODE BLOCKS
+   --------------------------------------------------------------------------
+   Code samples are always inside <pre><code>. <pre> preserves the whitespace
+   and line breaks exactly as written, which is what makes indentation show.
+   ========================================================================== */
+
+.code-wrap {
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  background: var(--code-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: color-mix(in srgb, #ffffff 6%, var(--code-bg));
+  border-bottom: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
+}
+
+.code-file {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.code-file::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent-500);
+  box-shadow: 14px 0 0 var(--ok), 28px 0 0 var(--info);
+  margin-right: 28px;
+}
+
+.copy-btn {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  transition: all var(--speed-fast) var(--ease);
+}
+.copy-btn:hover { color: #fff; border-color: #64748b; background: #1e293b; }
+.copy-btn.copied { color: var(--ok); border-color: var(--ok); }
+
+.code-wrap pre {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  overflow-x: auto;
+  background: transparent;
+}
+
+.code-wrap code,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--code-text);
+  tab-size: 2;
+}
+
+/* Inline code inside a sentence */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--brand) 11%, var(--surface-sunk));
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
+}
+[data-theme="dark"] :not(pre) > code { color: var(--accent-soft); }
+
+/* Minimal syntax highlighting. The JavaScript in js/script.js wraps parts
+   of each code sample in these classes. */
+.tok-tag     { color: #7dd3fc; }
+.tok-attr    { color: #c4b5fd; }
+.tok-string  { color: #86efac; }
+.tok-comment { color: #64748b; font-style: italic; }
+.tok-keyword { color: #f0abfc; }
+.tok-number  { color: #fdba74; }
+.tok-prop    { color: #7dd3fc; }
+.tok-fn      { color: #fcd34d; }
+
+
+/* ==========================================================================
+   9. DEMO BOXES
+   --------------------------------------------------------------------------
+   Every working example sits in a .demo-box so the reader can always tell
+   the difference between explanation and live, interactive evidence.
+   ========================================================================== */
+
+.demo-box {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem var(--space-md);
+  background: var(--surface-sunk);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.demo-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* The pulsing dot that marks a live example */
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent);
+  animation: pulse 2.4s var(--ease) infinite;
+  flex-shrink: 0;
+}
+
+.demo-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.demo-body { padding: var(--space-md); }
+
+.demo-note {
+  padding: 0.85rem var(--space-md);
+  background: var(--surface-2);
+  border-top: var(--border-width) solid var(--border);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.demo-note strong { color: var(--text); }
+.demo-note p:last-child { margin-bottom: 0; }
+
+
+/* ==========================================================================
+   10. BUTTONS AND CONTROLS
+   ========================================================================== */
+
+.btn-brand {
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  color: var(--brand-contrast);
+  font-weight: 600;
+  padding: 0.6rem 1.35rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--speed-fast) var(--ease);
+}
+.btn-brand:hover {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--brand) 65%, transparent);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.6rem 1.35rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--speed-fast) var(--ease);
+}
+.btn-ghost:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+
+/* Small buttons used inside demos */
+.demo-btn {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--speed-fast) var(--ease);
+}
+.demo-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  transform: translateY(-1px);
+}
+.demo-btn--primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.demo-btn--primary:hover { background: var(--brand-600); color: #fff; }
+.demo-btn--danger {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--err) 50%, transparent);
+  color: var(--err);
+}
+.demo-btn--danger:hover {
+  background: color-mix(in srgb, var(--err) 12%, transparent);
+  color: var(--err);
+  border-color: var(--err);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+/* Range sliders used in the box model and flexbox demos */
+.slider-group {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+}
+.slider-group label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+.slider-group label output {
+  font-family: var(--font-mono);
+  color: var(--brand);
+  font-weight: 700;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+select.demo-select,
+input.demo-input,
+textarea.demo-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--step--1);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: border-color var(--speed-fast) var(--ease),
+              box-shadow var(--speed-fast) var(--ease);
+}
+select.demo-select:focus,
+input.demo-input:focus,
+textarea.demo-textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+
+/* ==========================================================================
+   11. SECTION-SPECIFIC DEMO STYLING
+   ========================================================================== */
+
+/* --- 11a. Section 1: three-tier architecture diagram ------------------- */
+
+.arch-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.arch-tier {
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  background: var(--surface-2);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--speed) var(--ease-out);
+}
+.arch-tier:hover,
+.arch-tier.is-active {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.arch-tier .tier-icon { font-size: 1.8rem; line-height: 1; }
+.arch-tier h4 { margin: 0.5rem 0 0.2rem; font-size: 0.98rem; }
+.arch-tier p  { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+
+.arch-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.arch-arrow span { animation: nudge 2s var(--ease) infinite; }
+
+.arch-detail {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  border: var(--border-width) solid var(--border);
+  min-height: 118px;
+}
+.arch-detail h4 { color: var(--brand); margin-bottom: 0.4rem; }
+.arch-detail p:last-child { margin-bottom: 0; }
+
+/* --- 11b. Request / response trace ------------------------------------- */
+
+.trace-log {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  min-height: 190px;
+  max-height: 290px;
+  overflow-y: auto;
+  line-height: 1.85;
+}
+.trace-line {
+  opacity: 0;
+  animation: fadeInUp 400ms var(--ease-out) forwards;
+  display: flex;
+  gap: 0.6rem;
+}
+.trace-line .trace-step {
+  color: #64748b;
+  flex-shrink: 0;
+  min-width: 2.2rem;
+}
+.trace-line.is-browser .trace-who { color: #7dd3fc; }
+.trace-line.is-server  .trace-who { color: #fcd34d; }
+.trace-line.is-db      .trace-who { color: #86efac; }
+.trace-line .trace-who { font-weight: 700; flex-shrink: 0; min-width: 5.5rem; }
+
+/* --- 11c. Section 2: live HTML playground ------------------------------ */
+
+.playground {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 300px;
+}
+.playground__editor,
+.playground__preview { display: flex; flex-direction: column; }
+.playground__editor { border-right: var(--border-width) solid var(--border); }
+
+.playground__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 0.5rem 0.85rem;
+  background: var(--surface-sunk);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.playground textarea {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  resize: vertical;
+  min-height: 250px;
+  padding: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  background: var(--code-bg);
+  color: var(--code-text);
+  tab-size: 2;
+}
+.playground textarea:focus { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+.playground iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 250px;
+  border: 0;
+  background: #fff;
+}
+
+/* --- 11d. Section 3: box model visualiser ------------------------------ */
+
+.boxmodel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background:
+    repeating-linear-gradient(45deg,
+      var(--surface-sunk) 0 10px,
+      var(--surface-2) 10px 20px);
+  border-radius: var(--radius-sm);
+  min-height: 320px;
+}
+
+.bm-margin {
+  background: color-mix(in srgb, var(--accent-500) 28%, transparent);
+  border: 1px dashed var(--accent-500);
+  display: grid; place-items: center;
+  transition: padding var(--speed) var(--ease);
+  position: relative;
+}
+.bm-border {
+  background: color-mix(in srgb, var(--text-faint) 35%, transparent);
+  border-style: solid;
+  border-color: var(--text);
+  display: grid; place-items: center;
+  transition: border-width var(--speed) var(--ease);
+}
+.bm-padding {
+  background: color-mix(in srgb, var(--ok) 30%, transparent);
+  display: grid; place-items: center;
+  transition: padding var(--speed) var(--ease);
+}
+.bm-content {
+  background: color-mix(in srgb, var(--brand) 75%, transparent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  min-width: 110px;
+  min-height: 56px;
+  text-align: center;
+}
+
+.bm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: var(--step--1);
+  margin-top: var(--space-sm);
+}
+.bm-legend span { display: flex; align-items: center; gap: 0.4rem; }
+.bm-legend i {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* --- 11e. Flexbox playground ------------------------------------------- */
+
+.flex-stage {
+  display: flex;
+  gap: 0.6rem;
+  min-height: 190px;
+  padding: var(--space-sm);
+  background: var(--surface-sunk);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: all var(--speed) var(--ease);
+}
+.flex-item {
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-400));
+  color: #fff;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--speed) var(--ease-out);
+}
+.flex-item:nth-child(2) { background: linear-gradient(135deg, var(--accent-500), var(--accent-soft)); }
+.flex-item:nth-child(3) { background: linear-gradient(135deg, var(--ok), #34d399); }
+.flex-item:nth-child(4) { background: linear-gradient(135deg, var(--info), #38bdf8); }
+
+/* --- 11f. CSS Grid demo ------------------------------------------------ */
+
+.grid-stage {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 72px;
+  gap: 0.6rem;
+  padding: var(--space-sm);
+  background: var(--surface-sunk);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.grid-cell {
+  background: color-mix(in srgb, var(--brand) 82%, transparent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.3rem;
+  transition: all var(--speed) var(--ease-out);
+}
+.grid-cell--head   { grid-column: 1 / -1; background: var(--text); }
+.grid-cell--side   { grid-row: span 2; background: color-mix(in srgb, var(--accent-500) 85%, transparent); }
+.grid-cell--main   { grid-column: span 3; grid-row: span 2; background: color-mix(in srgb, var(--ok) 80%, transparent); }
+.grid-cell--foot   { grid-column: 1 / -1; background: var(--text-muted); }
+
+/* --- 11g. Hover / transition showcase ---------------------------------- */
+
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+.fx-tile {
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-2);
+  padding: var(--space-sm);
+  text-align: center;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fx-lift   { transition: transform var(--speed) var(--ease-out), box-shadow var(--speed) var(--ease-out); }
+.fx-lift:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.fx-grow   { transition: transform var(--speed) var(--ease-out); }
+.fx-grow:hover { transform: scale(1.08); }
+
+.fx-tilt   { transition: transform var(--speed) var(--ease-out); }
+.fx-tilt:hover { transform: rotate(-3deg) scale(1.04); }
+
+.fx-fill   { position: relative; overflow: hidden; z-index: 0; }
+.fx-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--brand-500), var(--accent-500));
+  transform: translateY(100%);
+  transition: transform var(--speed) var(--ease-out);
+}
+.fx-fill:hover { color: #fff; border-color: transparent; }
+.fx-fill:hover::before { transform: translateY(0); }
+
+.fx-glow   { transition: box-shadow var(--speed) var(--ease), border-color var(--speed) var(--ease); }
+.fx-glow:hover {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent),
+              0 0 32px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.fx-shift  { background-size: 200% 200%; background-image: linear-gradient(120deg, var(--brand-500), var(--accent-500), var(--brand-500)); color: #fff; border-color: transparent; transition: background-position var(--speed-slow) var(--ease); background-position: 0% 50%; }
+.fx-shift:hover { background-position: 100% 50%; }
+
+/* --- 11h. Section 4: breakpoint indicator ------------------------------ */
+
+.bp-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.bp-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-faint);
+  font-weight: 650;
+  font-size: 0.74rem;
+  transition: all var(--speed) var(--ease);
+}
+.bp-chip.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.bp-width {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* Visible demo blocks inside the Bootstrap grid example */
+.bs-demo-block {
+  background: color-mix(in srgb, var(--brand) 85%, transparent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+.bs-demo-block--alt { background: color-mix(in srgb, var(--accent-500) 88%, transparent); }
+
+/* --- 11i. Section 5: JavaScript demos ---------------------------------- */
+
+.counter-value {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+  text-align: center;
+  margin-block: 0.4rem 0.9rem;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--speed-fast) var(--ease-out),
+              color var(--speed-fast) var(--ease);
+}
+.counter-value.bump { transform: scale(1.14); }
+.counter-value.is-negative { color: var(--err); }
+
+/* Calculator */
+.calc {
+  max-width: 330px;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+}
+.calc__screen {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  padding: 1rem;
+  text-align: right;
+}
+.calc__history {
+  font-size: 0.75rem;
+  color: #64748b;
+  min-height: 1.1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc__display {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc__keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+.calc__keys button {
+  border: 0;
+  padding: 0.95rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 650;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--speed-fast) var(--ease);
+}
+.calc__keys button:hover  { background: var(--surface-sunk); }
+.calc__keys button:active { background: var(--brand); color: #fff; }
+.calc__keys button[data-op] { color: var(--brand); font-weight: 700; }
+.calc__keys button[data-action="equals"] {
+  background: var(--brand);
+  color: #fff;
+}
+.calc__keys button[data-action="equals"]:hover { background: var(--brand-600); }
+.calc__keys button[data-action="clear"] { color: var(--err); }
+.calc__keys .key-zero { grid-column: span 2; }
+
+/* To-do list */
+.todo-form { display: flex; gap: 0.5rem; margin-bottom: var(--space-sm); }
+.todo-form input { flex: 1; }
+
+.todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-2);
+  animation: fadeInUp 300ms var(--ease-out);
+  transition: all var(--speed-fast) var(--ease);
+}
+.todo-item:hover { border-color: var(--border-strong); }
+.todo-item input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--ok);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.todo-item .todo-text { flex: 1; font-size: var(--step--1); }
+.todo-item.is-done .todo-text {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+.todo-remove {
+  background: transparent;
+  border: 0;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+  transition: all var(--speed-fast) var(--ease);
+}
+.todo-remove:hover { color: var(--err); background: color-mix(in srgb, var(--err) 12%, transparent); }
+
+.todo-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--border-width) solid var(--border);
+}
+.todo-empty {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+  padding: var(--space-md);
+  font-style: italic;
+}
+
+/* Custom form validation styling */
+.field { margin-bottom: var(--space-sm); }
+.field label {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+.field .hint { font-size: 0.78rem; color: var(--text-faint); font-weight: 400; }
+.field-error {
+  font-size: 0.8rem;
+  color: var(--err);
+  margin-top: 0.3rem;
+  min-height: 1.1rem;
+  display: block;
+}
+.demo-input.invalid {
+  border-color: var(--err);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--err) 16%, transparent);
+}
+.demo-input.valid { border-color: var(--ok); }
+
+.form-result {
+  margin-top: var(--space-sm);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--step--1);
+  display: none;
+}
+.form-result.show { display: block; animation: fadeInUp 300ms var(--ease-out); }
+.form-result.ok {
+  background: color-mix(in srgb, var(--ok) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent);
+  color: var(--text);
+}
+.form-result.bad {
+  background: color-mix(in srgb, var(--err) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--err) 40%, transparent);
+  color: var(--text);
+}
+
+/* Console output panel used by the small "run this" examples */
+.js-console {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  min-height: 90px;
+  max-height: 260px;
+  overflow-y: auto;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.js-console:empty::before {
+  content: "// output appears here";
+  color: #475569;
+  font-style: italic;
+}
+.js-console .out-line { animation: fadeInUp 250ms var(--ease-out); }
+.js-console .out-label { color: #64748b; }
+.js-console .out-val { color: #86efac; }
+
+/* DOM manipulation target area */
+.dom-stage {
+  min-height: 150px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-content: flex-start;
+}
+.dom-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  animation: popIn 300ms var(--ease-out);
+  cursor: pointer;
+  transition: all var(--speed-fast) var(--ease);
+}
+.dom-chip:hover { background: var(--err); }
+.dom-chip.highlight { background: var(--accent-500); transform: scale(1.06); }
+
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+
+.footer {
+  background: var(--surface);
+  border-top: var(--border-width) solid var(--border);
+  padding-block: var(--space-lg) var(--space-md);
+  margin-top: var(--space-xl);
+}
+.footer h5 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: 0.85rem;
+}
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin-bottom: 0.45rem; }
+.footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: var(--step--1);
+}
+.footer a:hover { color: var(--brand); }
+.footer-base {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-width) solid var(--border);
+  font-size: var(--step--1);
+  color: var(--text-faint);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Back-to-top button, revealed by JavaScript after scrolling */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all var(--speed) var(--ease-out);
+  z-index: 1040;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top:hover { color: var(--brand); border-color: var(--brand); }
+
+/* Reading-progress bar across the top of the topic pages */
+.progress-rail {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 1050;
+  background: transparent;
+  pointer-events: none;
+}
+.progress-rail__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand-500), var(--accent-500));
+  transition: width 90ms linear;
+}
+
+
+/* ==========================================================================
+   13. ANIMATIONS AND MOTION
+   ========================================================================== */
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); }
+  70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--ok) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 0%, transparent); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(5px); }
+}
+
+/* Elements with .reveal start hidden and fade in when scrolled into view.
+   The .is-visible class is added by an IntersectionObserver in script.js. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--speed-slow) var(--ease-out),
+              transform var(--speed-slow) var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Respect the operating-system setting for reduced motion. Users who get
+   motion sickness turn this on, and an accessible site must honour it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================================
+   14. RESPONSIVE BREAKPOINTS
+   --------------------------------------------------------------------------
+   Written mobile-first where practical: the base rules suit small screens
+   and min-width queries add complexity for larger ones. The max-width
+   queries below simplify layouts that are grid-heavy by default.
+   ========================================================================== */
+
+/* Tablet and below */
+@media (max-width: 991.98px) {
+  .site-nav .navbar-collapse {
+    background: var(--surface);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    margin-top: 0.6rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .playground { grid-template-columns: 1fr; }
+  .playground__editor {
+    border-right: 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+}
+
+/* Small tablet / large phone */
+@media (max-width: 767.98px) {
+  :root { --space-xl: 2.75rem; --space-2xl: 3.75rem; }
+
+  /* The architecture diagram becomes a vertical stack, with the arrows
+     rotated so the flow still reads top-to-bottom. */
+  .arch-diagram { grid-template-columns: 1fr; }
+  .arch-arrow { transform: rotate(90deg); padding-block: 0.3rem; }
+
+  .grid-stage { grid-template-columns: repeat(2, 1fr); }
+  .grid-cell--main { grid-column: span 2; }
+  .grid-cell--side { grid-row: span 1; }
+
+  .hero { padding-block: var(--space-xl) var(--space-lg); }
+  .footer-base { flex-direction: column; }
+}
+
+/* Phone */
+@media (max-width: 575.98px) {
+  .shell { width: min(100% - 1.75rem, var(--max-width)); }
+  .demo-head { flex-direction: column; align-items: flex-start; }
+  .demo-body { padding: var(--space-sm); }
+  .flex-stage { min-height: 160px; }
+  .control-row { width: 100%; }
+  .control-row .demo-btn { flex: 1 1 auto; }
+  .code-wrap code, pre code { font-size: 0.76rem; }
+}
+
+
+/* ==========================================================================
+   15. PRINT STYLES
+   --------------------------------------------------------------------------
+   If the marker prints the portfolio, hide the interactive chrome and keep
+   the content readable in black on white.
+   ========================================================================== */
+
+@media print {
+  .site-nav, .to-top, .progress-rail, .copy-btn, .theme-toggle { display: none !important; }
+  body { background: #fff; color: #000; }
+  .demo-box, .card-panel, .code-wrap { break-inside: avoid; border: 1px solid #999; }
+  a::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+}

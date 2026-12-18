@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A decorative divider, referenced by the "empty alt" example in
+     Section 2 so that the code sample there points at a real file. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 12" width="240" height="12">
+  <line x1="0" y1="6" x2="98" y2="6" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="120" cy="6" r="4" fill="#4f46e5"/>
+  <line x1="142" y1="6" x2="240" y2="6" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>

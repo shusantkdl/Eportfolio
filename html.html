@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML document structure, elements,
+    attributes, links, images, lists, tables, forms, semantic markup and
+    accessibility, with a live editor.">
+  <meta name="author" content="Shusant Kandel">
+  <title>HTML | Shusant Kandel</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__fill"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="full-stack.html">Full Stack</a></li>
+            <li class="nav-item"><a class="nav-link" href="html.html" aria-current="page">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="shell">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;&rsaquo;&nbsp; Section 2
+        </nav>
+        <p class="eyebrow">Section 02</p>
+        <h1 style="font-size: var(--step-3);">HTML</h1>
+        <p class="lead">
+          The structure underneath every web page. Not a programming language
+          and not a styling language &mdash; a way of saying what each piece
+          of content <em>is</em>.
+        </p>
+      </div>
+    </header>
+
+    
+    <section class="section-block" id="what" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h2 id="what-title">What HTML is</h2>
+
+            <p class="measure">
+              <strong>HTML</strong> stands for HyperText Markup Language. The
+              "hypertext" part is the ability to link one document to another,
+              which is the idea the web was built on. The "markup" part is the
+              important one for understanding what HTML actually does: it is a
+              language for <em>marking up</em> content to say what that content
+              is, rather than for calculating anything or deciding how it
+              looks.
+            </p>
+
+            <p class="measure">
+              When a browser receives an HTML file it reads the markup and
+              builds the <strong>DOM</strong> (Document Object Model) &mdash; a
+              tree of objects representing every element on the page. CSS then
+              styles that tree, and JavaScript can read and change it. So HTML
+              is the foundation both of the other frontend languages depend on.
+            </p>
+
+            <p class="measure">
+              It is worth being clear that HTML is a <em>markup</em> language,
+              not a programming language. It has no variables, no conditions
+              and no loops; it cannot make a decision. It describes a document,
+              and that is all it is for. The current version is
+              <strong>HTML5</strong>, which added semantic elements, native
+              form validation, and the <code>&lt;audio&gt;</code>,
+              <code>&lt;video&gt;</code> and <code>&lt;canvas&gt;</code>
+              elements that previously needed plugins.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">The vocabulary</h3>
+              <table class="term-table mb-0">
+                <thead>
+                  <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Tag</th>
+                    <td>The markup itself, e.g. <code>&lt;p&gt;</code> to open
+                        and <code>&lt;/p&gt;</code> to close.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Element</th>
+                    <td>The opening tag, the content, and the closing tag
+                        together.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Attribute</th>
+                    <td>Extra information inside the opening tag, written as
+                        <code>name="value"</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Void element</th>
+                    <td>An element with no content and so no closing tag, such
+                        as <code>&lt;img&gt;</code> or <code>&lt;br&gt;</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nesting</th>
+                    <td>Elements inside elements. They must close in the
+                        reverse order they opened.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">DOM</th>
+                    <td>The tree of objects the browser builds from the
+                        markup.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="structure" aria-labelledby="structure-title">
+      <div class="shell">
+        <h2 id="structure-title">Document structure</h2>
+
+        <p class="measure">
+          Every HTML page shares the same skeleton. The example below is the
+          actual structure of this page, trimmed down, with each line
+          explained. Getting this right matters more than it looks: a missing
+          viewport tag breaks responsive design entirely, and a missing
+          charset shows accented characters as symbols.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">The skeleton of every page</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;!-- Tells the browser this is HTML5. Without it, browsers fall
+     back to "quirks mode" and some CSS behaves differently. --&gt;
+
+&lt;html lang="en"&gt;
+&lt;!-- lang helps screen readers pronounce the text correctly
+     and lets browsers offer to translate the page. --&gt;
+
+&lt;head&gt;
+  &lt;!-- head holds information ABOUT the page.
+       None of it is displayed in the page itself. --&gt;
+
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- The character encoding. UTF-8 covers nearly every
+       writing system, so accented characters display properly. --&gt;
+
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;!-- Essential for mobile. Without this line, phones pretend
+       to be 980px wide and zoom out, so media queries never
+       match and the site looks like a shrunken desktop page. --&gt;
+
+  &lt;meta name="description" content="A short page summary."&gt;
+  &lt;!-- Used by search engines as the snippet under the link. --&gt;
+
+  &lt;title&gt;Page title&lt;/title&gt;
+  &lt;!-- Shown in the browser tab and used as the bookmark name. --&gt;
+
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;!-- Attaches an external stylesheet. --&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;!-- body holds everything the user actually sees. --&gt;
+  &lt;h1&gt;Visible heading&lt;/h1&gt;
+  &lt;p&gt;Visible paragraph.&lt;/p&gt;
+
+  &lt;script src="js/script.js"&gt;&lt;/script&gt;
+  &lt;!-- Scripts go last so the HTML renders before the browser
+       spends time downloading and running JavaScript. --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="callout">
+              <h4>head versus body</h4>
+              <p>
+                The clearest way to remember the split: <code>&lt;head&gt;</code>
+                is information <em>about</em> the document &mdash; its title,
+                its language, which stylesheets it needs.
+                <code>&lt;body&gt;</code> is the document itself. If a user
+                should be able to read it on the page, it belongs in the body.
+              </p>
+            </div>
+
+            <div class="callout callout--warn">
+              <h4>The most common structural mistake</h4>
+              <p>
+                Leaving out the viewport meta tag and then wondering why the
+                site looks fine in a resized desktop window but tiny on an
+                actual phone. Mobile browsers need that line to be told to use
+                the real device width.
+              </p>
+            </div>
+
+            <h4 class="mt-4">Nesting correctly</h4>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">nesting.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- Correct: closed in reverse order --&gt;
+&lt;p&gt;This is &lt;strong&gt;important&lt;/strong&gt; text.&lt;/p&gt;
+
+&lt;!-- Wrong: the tags cross over --&gt;
+&lt;p&gt;This is &lt;strong&gt;important&lt;/p&gt;&lt;/strong&gt;</code></pre>
+            </div>
+            <p style="font-size: var(--step--1); color: var(--text-muted);">
+              Browsers will try to repair badly nested markup, but they each
+              guess differently, so the page can render differently in
+              different browsers. Nesting properly is how that is avoided.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-playground" aria-labelledby="pg-title">
+      <div class="shell">
+        <p class="eyebrow">Working example</p>
+        <h2 id="pg-title">Write HTML, see it render</h2>
+        <p class="lead mb-4">
+          The quickest way to show that HTML markup produces structure is to
+          let you change some and watch the result. Edit the panel on the left
+          and the preview on the right updates as you type.
+        </p>
+
+        <div class="demo-box">
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              Live HTML editor
+            </h3>
+            <span class="demo-tag">Demo 2.1</span>
+          </div>
+
+          <div class="playground">
+            <div class="playground__editor">
+              <label class="playground__label" for="pgInput">Your HTML</label>
+              <textarea id="pgInput" spellcheck="false"
+                        aria-describedby="pgHelp">&lt;h2&gt;A heading&lt;/h2&gt;
+
+&lt;p&gt;A paragraph with &lt;strong&gt;bold&lt;/strong&gt; and
+&lt;em&gt;italic&lt;/em&gt; text, plus a
+&lt;a href="https://developer.mozilla.org"&gt;link&lt;/a&gt;.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;An unordered list item&lt;/li&gt;
+  &lt;li&gt;Another item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;blockquote&gt;
+  A block quotation, which browsers indent by default.
+&lt;/blockquote&gt;
+
+&lt;!-- Try it: add &lt;h3&gt;, a &lt;table&gt;, or an &lt;input&gt; --&gt;</textarea>
+            </div>
+
+            <div class="playground__preview">
+              <span class="playground__label">Rendered result</span>
+              
+              <iframe id="pgOutput" title="Live preview of the HTML you typed"
+                      sandbox></iframe>
+            </div>
+          </div>
+
+          <div class="demo-note">
+            <p id="pgHelp">
+              <strong>What this demonstrates.</strong> Each tag you type
+              becomes a real element in the preview document, with the
+              browser's default styling applied: headings get larger and
+              bolder, list items get bullets, block quotes get indented. This
+              is HTML doing its single job &mdash; describing structure. The
+              preview is rendered inside a sandboxed
+              <code>&lt;iframe&gt;</code> using the <code>srcdoc</code>
+              attribute, which is also a demonstration of embedding one
+              document inside another.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="text" aria-labelledby="text-title">
+      <div class="shell">
+        <h2 id="text-title">Headings, paragraphs and text</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <p class="measure">
+              Headings run from <code>&lt;h1&gt;</code> to
+              <code>&lt;h6&gt;</code> and describe the outline of the document.
+              They are not a way to make text bigger &mdash; that is CSS's
+              job. Screen reader users navigate a page by jumping between
+              headings, so an outline that skips levels or uses the wrong one
+              for visual reasons makes the page genuinely harder to use.
+            </p>
+
+            <ul class="key-list">
+              <li><strong>One <code>&lt;h1&gt;</code> per page</strong>,
+                  describing what the whole page is about.</li>
+              <li><strong>Do not skip levels.</strong> An
+                  <code>&lt;h3&gt;</code> should sit under an
+                  <code>&lt;h2&gt;</code>, not directly under the
+                  <code>&lt;h1&gt;</code>.</li>
+              <li><strong>Choose by meaning, restyle with CSS.</strong> If an
+                  <code>&lt;h2&gt;</code> looks too big, change the font size
+                  rather than dropping to <code>&lt;h4&gt;</code>.</li>
+            </ul>
+
+            <h4 class="mt-4">Meaning versus appearance</h4>
+            <p class="measure" style="font-size: var(--step--1); color: var(--text-muted);">
+              <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> carry
+              meaning &mdash; importance and emphasis &mdash; and a screen
+              reader may change its tone for them. <code>&lt;b&gt;</code> and
+              <code>&lt;i&gt;</code> only change appearance. When the text
+              genuinely matters, the semantic version is the right choice.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">text-elements.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;h1&gt;Page title — one per page&lt;/h1&gt;
+&lt;h2&gt;A major section&lt;/h2&gt;
+&lt;h3&gt;A subsection of that section&lt;/h3&gt;
+
+&lt;p&gt;A paragraph. Browsers add space above and below it
+   automatically.&lt;/p&gt;
+
+&lt;p&gt;Text can be &lt;strong&gt;important&lt;/strong&gt; or
+   &lt;em&gt;emphasised&lt;/em&gt;. It can include
+   &lt;code&gt;inline code&lt;/code&gt;, a
+   &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+   abbreviation with a tooltip, or a line&lt;br&gt;break.&lt;/p&gt;
+
+&lt;blockquote cite="https://www.w3.org/"&gt;
+  &lt;p&gt;A quotation from another source.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;pre&gt;&lt;code&gt;Preformatted text
+  keeps    its spacing
+  and line breaks exactly.&lt;/code&gt;&lt;/pre&gt;
+
+&lt;hr&gt;  &lt;!-- a thematic break between topics --&gt;</code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="links" aria-labelledby="links-title">
+      <div class="shell">
+        <h2 id="links-title">Attributes, links and images</h2>
+
+        <p class="measure">
+          Attributes are extra information placed in the opening tag, written
+          as <code>name="value"</code>. Some are global and work on any
+          element &mdash; <code>id</code>, <code>class</code>,
+          <code>title</code>, <code>style</code>, <code>hidden</code> &mdash;
+          and others belong to one element, like <code>href</code> on a link
+          or <code>src</code> on an image.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Links</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">links.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- A link to another page in the same project --&gt;
+&lt;a href="css.html"&gt;Go to the CSS section&lt;/a&gt;
+
+&lt;!-- A link to a specific heading on another page.
+     The part after # matches an element's id attribute. --&gt;
+&lt;a href="javascript.html#demo-todo"&gt;See the to-do demo&lt;/a&gt;
+
+&lt;!-- An external link.
+     target="_blank" opens a new tab.
+     rel="noopener noreferrer" is a security measure: without
+     it, the new page can manipulate the page that opened it. --&gt;
+&lt;a href="https://developer.mozilla.org"
+   target="_blank"
+   rel="noopener noreferrer"&gt;MDN documentation&lt;/a&gt;
+
+&lt;!-- Links do not have to point at pages --&gt;
+&lt;a href="mailto:someone@example.com"&gt;Email&lt;/a&gt;
+&lt;a href="tel:+441234567890"&gt;Call&lt;/a&gt;
+&lt;a href="assets/stack-diagram.svg" download&gt;Download&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="callout callout--warn">
+              <h4>Write link text that makes sense alone</h4>
+              <p>
+                Screen reader users can pull up a list of every link on a page
+                with no surrounding sentences. A page full of links all
+                labelled "click here" or "read more" is useless in that list.
+                "Go to the CSS section" works on its own; "here" does not.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Images</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">images.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- img is a void element: no content, no closing tag.
+     src  = where the file is
+     alt  = text shown if the image fails, and read aloud
+            by screen readers. It is required.
+     width/height = the real pixel size. Supplying them lets
+            the browser reserve the space before the image
+            loads, which stops the page jumping about. --&gt;
+&lt;img src="assets/stack-diagram.svg"
+     alt="Diagram of the three tiers of a web application:
+          frontend, backend and database"
+     width="420" height="260"&gt;
+
+&lt;!-- A figure ties an image to its caption as one unit --&gt;
+&lt;figure&gt;
+  &lt;img src="assets/stack-diagram.svg" alt="..."&gt;
+  &lt;figcaption&gt;Figure 1: the three-tier model.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- A purely decorative image takes an EMPTY alt, so screen
+     readers skip it instead of announcing a filename --&gt;
+&lt;img src="assets/divider.svg" alt=""&gt;</code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-table" aria-labelledby="lists-title">
+      <div class="shell">
+        <h2 id="lists-title">Lists and tables</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Lists</h3>
+            <p class="measure">
+              There are three kinds, and the right one depends on whether the
+              order matters. Using a list rather than a series of paragraphs
+              also tells a screen reader how many items there are, which it
+              announces before reading them.
+            </p>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">lists.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- Unordered: the order carries no meaning --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS
+    &lt;ul&gt;  &lt;!-- lists can nest --&gt;
+      &lt;li&gt;Flexbox&lt;/li&gt;
+      &lt;li&gt;Grid&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered: the sequence matters, e.g. steps --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Write the HTML structure&lt;/li&gt;
+  &lt;li&gt;Style it with CSS&lt;/li&gt;
+  &lt;li&gt;Add behaviour with JavaScript&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Description list: term and definition pairs --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;DOM&lt;/dt&gt;
+  &lt;dd&gt;The tree of objects built from the markup.&lt;/dd&gt;
+  &lt;dt&gt;CDN&lt;/dt&gt;
+  &lt;dd&gt;A network of servers that deliver files quickly.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Tables</h3>
+            <p class="measure">
+              Tables are for <em>data with rows and columns</em>, not for page
+              layout &mdash; layout was what they were misused for before CSS
+              could do it properly. A well-built table has a
+              <code>&lt;caption&gt;</code> saying what it contains, a
+              <code>&lt;thead&gt;</code> with header cells, and
+              <code>scope</code> attributes telling assistive technology
+              whether each header labels a row or a column.
+            </p>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">table.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;table&gt;
+  &lt;caption&gt;Live demos in each section of this portfolio&lt;/caption&gt;
+
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;!-- scope="col" marks a column header --&gt;
+      &lt;th scope="col"&gt;Section&lt;/th&gt;
+      &lt;th scope="col"&gt;Topic&lt;/th&gt;
+      &lt;th scope="col"&gt;Demos&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;!-- scope="row" marks a row header --&gt;
+      &lt;th scope="row"&gt;02&lt;/th&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+      &lt;td&gt;3&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Total&lt;/th&gt;
+      &lt;td colspan="2"&gt;14 demos&lt;/td&gt;
+      &lt;!-- colspan makes one cell span several columns --&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  A complete, accessible table
+                </h3>
+                <span class="demo-tag">Demo 2.2</span>
+              </div>
+              <div class="demo-body">
+                <table class="term-table mb-0">
+                  <caption>Live demos in each section of this portfolio.</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Section</th>
+                      <th scope="col">Topic</th>
+                      <th scope="col">Demos</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">01</th>
+                      <td>Full Stack Development</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">02</th>
+                      <td>HTML</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">03</th>
+                      <td>CSS</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">04</th>
+                      <td>Bootstrap Framework</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">05</th>
+                      <td>JavaScript</td>
+                      <td>3</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Total</th>
+                      <td colspan="2"><strong>14 demos</strong></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> The
+                  <code>scope</code> attributes mean a screen reader reading
+                  the "3" in row three announces it as "03, Demos, 3" rather
+                  than just "3". The <code>colspan="2"</code> in the footer is
+                  why the total row has two cells instead of three.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-form" aria-labelledby="forms-title">
+      <div class="shell">
+        <h2 id="forms-title">Forms</h2>
+
+        <p class="measure">
+          Forms are how a frontend collects input to send to a backend. HTML5
+          added a set of input types that bring real benefits for free: the
+          right on-screen keyboard appears on a phone, and the browser
+          validates the format before anything is submitted.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">form.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- action = the backend URL this data is sent to
+     method = the HTTP method used (GET or POST) --&gt;
+&lt;form action="/api/enquiries" method="post"&gt;
+
+  &lt;!-- fieldset groups related controls; legend names the
+       group, and screen readers read it with each field --&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Your details&lt;/legend&gt;
+
+    &lt;!-- The for attribute MUST match the input's id.
+         That pairing is what lets a user click the label
+         to focus the field, and what makes a screen reader
+         announce the right name for it. --&gt;
+    &lt;label for="fullName"&gt;Full name&lt;/label&gt;
+    &lt;input type="text" id="fullName" name="fullName"
+           required autocomplete="name"&gt;
+
+    &lt;!-- type="email" validates the format and shows the
+         @ key on a phone keyboard --&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;!-- pattern takes a regular expression.
+         title explains the rule when validation fails. --&gt;
+    &lt;label for="code"&gt;Project code&lt;/label&gt;
+    &lt;input type="text" id="code" name="code"
+           pattern="[A-Z]{3}[0-9]{3}"
+           title="Three capital letters then three digits,
+                  for example WEB204"&gt;
+  &lt;/fieldset&gt;
+
+  &lt;label for="topic"&gt;Topic&lt;/label&gt;
+  &lt;select id="topic" name="topic"&gt;
+    &lt;option value=""&gt;Choose one…&lt;/option&gt;
+    &lt;option value="html"&gt;HTML&lt;/option&gt;
+    &lt;option value="css"&gt;CSS&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;!-- Radio buttons sharing a name are mutually exclusive --&gt;
+  &lt;input type="radio" id="yes" name="reply" value="yes"&gt;
+  &lt;label for="yes"&gt;Yes, reply by email&lt;/label&gt;
+
+  &lt;input type="checkbox" id="terms" name="terms" required&gt;
+  &lt;label for="terms"&gt;I agree to the terms&lt;/label&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  A working form with native validation
+                </h3>
+                <span class="demo-tag">Demo 2.3</span>
+              </div>
+              <div class="demo-body">
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  Try submitting it empty, or with a malformed email, to see
+                  the browser's own validation messages. No JavaScript is
+                  involved in this demo at all.
+                </p>
+
+                
+                <form id="nativeForm">
+                  <fieldset style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1rem;">
+                    <legend style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-faint); padding-inline:0.4rem; width:auto;">Your details</legend>
+
+                    <div class="field">
+                      <label for="nfName">Full name <span class="hint">(required)</span></label>
+                      <input class="demo-input" type="text" id="nfName"
+                             name="fullName" required autocomplete="name"
+                             placeholder="Alex Taylor">
+                    </div>
+
+                    <div class="field">
+                      <label for="nfEmail">Email <span class="hint">(must contain @)</span></label>
+                      <input class="demo-input" type="email" id="nfEmail"
+                             name="email" required autocomplete="email"
+                             placeholder="you@example.com">
+                    </div>
+
+                    <div class="field">
+                      <label for="nfCode">Project code <span class="hint">(pattern: WEB204)</span></label>
+                      <input class="demo-input" type="text" id="nfCode"
+                             name="code" pattern="[A-Z]{3}[0-9]{3}"
+                             title="Three capital letters followed by three digits, for example WEB204"
+                             placeholder="WEB204">
+                    </div>
+
+                    <div class="field mb-0">
+                      <label for="nfCount">Hours per week <span class="hint">(0&ndash;40)</span></label>
+                      <input class="demo-input" type="number" id="nfCount"
+                             name="hours" min="0" max="40" step="1"
+                             placeholder="12">
+                    </div>
+                  </fieldset>
+
+                  <div class="field">
+                    <label for="nfTopic">Main area of interest</label>
+                    <select class="demo-select" id="nfTopic" name="topic">
+                      <option value="">Choose one&hellip;</option>
+                      <option value="html">HTML</option>
+                      <option value="css">CSS</option>
+                      <option value="bootstrap">Bootstrap</option>
+                      <option value="javascript">JavaScript</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="nfMessage">Message</label>
+                    <textarea class="demo-textarea" id="nfMessage" name="message"
+                              rows="3" placeholder="Anything else?"></textarea>
+                  </div>
+
+                  <div class="field">
+                    <span style="display:block; font-size: var(--step--1); font-weight:650; margin-bottom:0.3rem;">Reply by email?</span>
+                    <div class="d-flex gap-3">
+                      <span>
+                        <input type="radio" id="nfYes" name="reply" value="yes" checked>
+                        <label for="nfYes" style="display:inline; font-weight:400;">Yes</label>
+                      </span>
+                      <span>
+                        <input type="radio" id="nfNo" name="reply" value="no">
+                        <label for="nfNo" style="display:inline; font-weight:400;">No</label>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <input type="checkbox" id="nfTerms" name="terms" required>
+                    <label for="nfTerms" style="display:inline; font-weight:400;">
+                      I confirm the details above are correct <span class="hint">(required)</span>
+                    </label>
+                  </div>
+
+                  <button class="demo-btn demo-btn--primary" type="submit">Submit</button>
+                  <button class="demo-btn" type="reset">Reset</button>
+                </form>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> Every validation
+                  message you see comes from the browser reading the HTML
+                  attributes &mdash; <code>required</code>,
+                  <code>type="email"</code>, <code>pattern</code>,
+                  <code>min</code> and <code>max</code>. Clicking any label
+                  moves focus to its field, which proves the
+                  <code>for</code>/<code>id</code> pairing is correct. Nothing
+                  is actually sent, because this portfolio has no backend;
+                  the JavaScript section shows the same job in code, with
+                  custom messages.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-semantic" aria-labelledby="semantic-title">
+      <div class="shell">
+        <h2 id="semantic-title">Semantic HTML</h2>
+
+        <p class="measure">
+          A <code>&lt;div&gt;</code> means nothing. It is a generic box, useful
+          for grouping things for styling, but it tells the browser, search
+          engines and assistive technology nothing about the content inside.
+          HTML5 added elements that carry meaning, and using them is one of
+          the clearest markers of markup written with understanding rather
+          than habit.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <table class="term-table">
+              <caption>The semantic elements and what each one means.</caption>
+              <thead>
+                <tr><th scope="col">Element</th><th scope="col">Use it for</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>&lt;header&gt;</code></th><td>Introductory content for a page or a section</td></tr>
+                <tr><th scope="row"><code>&lt;nav&gt;</code></th><td>A block of navigation links</td></tr>
+                <tr><th scope="row"><code>&lt;main&gt;</code></th><td>The unique content of this page. One per page</td></tr>
+                <tr><th scope="row"><code>&lt;section&gt;</code></th><td>A thematic grouping, normally with a heading</td></tr>
+                <tr><th scope="row"><code>&lt;article&gt;</code></th><td>Content that makes sense on its own, such as a post</td></tr>
+                <tr><th scope="row"><code>&lt;aside&gt;</code></th><td>Content related to, but separate from, the main content</td></tr>
+                <tr><th scope="row"><code>&lt;figure&gt;</code></th><td>An image, diagram or code sample with a caption</td></tr>
+                <tr><th scope="row"><code>&lt;footer&gt;</code></th><td>Closing content for a page or section</td></tr>
+                <tr><th scope="row"><code>&lt;time&gt;</code></th><td>A date or time, machine-readable via <code>datetime</code></td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout--ok">
+              <h4>Why it is worth the effort</h4>
+              <p>
+                Screen readers let users jump straight to "main" or list every
+                landmark on the page &mdash; but only if those landmarks exist.
+                Search engines use the same structure to work out what matters
+                on a page. And for the developer, markup made of named regions
+                is simply easier to read six months later than forty nested
+                <code>&lt;div&gt;</code> elements.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">semantic.html &mdash; the same layout, twice</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- ❌ Works visually, but means nothing --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="main"&gt;
+  &lt;div class="article"&gt;...&lt;/div&gt;
+  &lt;div class="sidebar"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="footer"&gt;...&lt;/div&gt;
+
+&lt;!-- ✅ Identical appearance, but now the structure is
+     described in the markup itself --&gt;
+&lt;header&gt;
+  &lt;nav aria-label="Main navigation"&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Article title&lt;/h1&gt;
+    &lt;p&gt;Published
+      &lt;time datetime="2026-02-14"&gt;14 February 2026&lt;/time&gt;
+    &lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside aria-label="Related links"&gt;...&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="accessibility" aria-labelledby="a11y-title">
+      <div class="shell">
+        <h2 id="a11y-title">Accessibility basics</h2>
+
+        <p class="measure">
+          Accessibility means building so that people with disabilities can use
+          the site: users of screen readers, people navigating by keyboard
+          because a mouse is not an option, people with low vision who need
+          high contrast or large text. In the UK the Equality Act makes it a
+          legal matter as well as a professional one, and the standard most
+          organisations work to is <strong>WCAG&nbsp;2.1 level AA</strong>.
+        </p>
+
+        <p class="measure">
+          Most of it is not difficult. The majority of accessibility comes free
+          with correct HTML, because browsers already know what a button and a
+          heading are &mdash; the problems start when markup fights those
+          defaults.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <h4>The practices used throughout this portfolio</h4>
+            <ul class="key-list">
+              <li><strong>Semantic elements and one <code>&lt;h1&gt;</code>
+                  per page</strong>, so the heading outline can be used for
+                  navigation.</li>
+              <li><strong>Descriptive <code>alt</code> text</strong> on
+                  meaningful images, and empty <code>alt=""</code> on
+                  decorative ones.</li>
+              <li><strong>Labels tied to inputs</strong> with matching
+                  <code>for</code> and <code>id</code> attributes.</li>
+              <li><strong>A skip link</strong> as the first focusable element,
+                  letting keyboard users bypass the navigation.</li>
+              <li><strong>Visible focus outlines</strong>, never removed. A
+                  keyboard user who cannot see where focus is cannot use the
+                  page at all.</li>
+              <li><strong><code>aria-label</code> on icon-only buttons</strong>,
+                  since "☾" conveys nothing when read aloud.</li>
+              <li><strong><code>aria-live</code> regions</strong> on demos that
+                  update, so changes are announced rather than silently
+                  appearing.</li>
+              <li><strong><code>prefers-reduced-motion</code> honoured</strong>
+                  in the CSS, for users who find animation uncomfortable.</li>
+              <li><strong>Colour contrast</strong> checked in both themes, and
+                  never the only way information is conveyed.</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">accessibility-patterns.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- 1. Skip link: the first thing a keyboard user reaches.
+     It is hidden off-screen until it receives focus. --&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+&lt;!-- 2. An icon-only button needs a text name --&gt;
+&lt;button aria-label="Switch colour theme"&gt;☾&lt;/button&gt;
+
+&lt;!-- 3. Decorative content is hidden from screen readers so
+     they do not read out meaningless symbols --&gt;
+&lt;span class="brand-mark" aria-hidden="true"&gt;SK&lt;/span&gt;
+
+&lt;!-- 4. A region that changes is announced when it updates --&gt;
+&lt;div id="result" aria-live="polite"&gt;&lt;/div&gt;
+
+&lt;!-- 5. A section names itself using its own heading --&gt;
+&lt;section aria-labelledby="forms-title"&gt;
+  &lt;h2 id="forms-title"&gt;Forms&lt;/h2&gt;
+&lt;/section&gt;
+
+&lt;!-- 6. The current page is marked for screen readers too,
+     not only with a CSS class --&gt;
+&lt;a href="html.html" aria-current="page"&gt;HTML&lt;/a&gt;
+
+&lt;!-- 7. Use a real button for an action. A div with a click
+     handler is not focusable and does not respond to the
+     Enter or Space keys without extra work. --&gt;
+&lt;button type="button"&gt;Run the demo&lt;/button&gt;     &lt;!-- ✅ --&gt;
+&lt;div onclick="run()"&gt;Run the demo&lt;/div&gt;          &lt;!-- ❌ --&gt;</code></pre>
+            </div>
+
+            <div class="callout">
+              <h4>Testing it without any special software</h4>
+              <p>
+                Put the mouse aside and press Tab through a page. If you cannot
+                tell where you are, or cannot reach a control, neither can a
+                keyboard user. That one test catches a surprising share of real
+                accessibility problems, and it is how the navigation and demos
+                here were checked.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="css.html">Next: Section 3 &mdash; CSS</a>
+          <a class="btn btn-ghost" href="full-stack.html">Previous section</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and
+            built from scratch with HTML5, CSS3, Bootstrap 5 and vanilla
+            JavaScript.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#what">What HTML is</a></li>
+            <li><a href="#structure">Document structure</a></li>
+            <li><a href="#demo-playground">Live editor</a></li>
+            <li><a href="#links">Links and images</a></li>
+            <li><a href="#demo-table">Lists and tables</a></li>
+            <li><a href="#demo-form">Forms</a></li>
+            <li><a href="#demo-semantic">Semantic HTML</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>

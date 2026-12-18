@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+
+  <meta charset="UTF-8">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Shusant Kandel — junior full stack developer.
+    A portfolio of front-end work in HTML, CSS, the Bootstrap framework and
+    JavaScript, with working interactive examples.">
+  <meta name="author" content="Shusant Kandel">
+
+  <title>Shusant Kandel &mdash; Junior Full Stack Developer</title>
+
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="full-stack.html">Full Stack</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+
+    <header class="hero">
+      <div class="shell">
+        <h1>
+          Shusant Kandel &mdash; junior
+          <span class="gradient-text">full stack</span>
+          web developer
+        </h1>
+
+        <p class="lead mb-4">
+          Five core skill areas, each explained in my own words and backed by
+          working, interactive examples you can use directly in the browser.
+          Built with HTML5, CSS3, Bootstrap&nbsp;5 and vanilla JavaScript
+          &mdash; no build tools, no frameworks beyond Bootstrap, nothing
+          hidden.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a class="btn btn-brand" href="#topics">Explore the five sections</a>
+          <a class="btn btn-ghost" href="javascript.html#demo-todo">Jump to a live demo</a>
+        </div>
+
+
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-lg-3">
+            <div class="card-panel text-center">
+              <div class="h3 mb-0" style="color: var(--brand);">5</div>
+              <p class="mb-0" style="font-size: var(--step--1); color: var(--text-muted);">
+                Skill areas</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card-panel text-center">
+              <div class="h3 mb-0" style="color: var(--brand);">14</div>
+              <p class="mb-0" style="font-size: var(--step--1); color: var(--text-muted);">
+                Interactive demos</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card-panel text-center">
+              <div class="h3 mb-0" style="color: var(--brand);">6</div>
+              <p class="mb-0" style="font-size: var(--step--1); color: var(--text-muted);">
+                Pages, fully responsive</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card-panel text-center">
+              <div class="h3 mb-0" style="color: var(--brand);">0</div>
+              <p class="mb-0" style="font-size: var(--step--1); color: var(--text-muted);">
+                Build steps needed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+    <section class="section-block band" id="intro" aria-labelledby="intro-title">
+      <div class="shell">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7">
+            <p class="eyebrow">Introduction</p>
+            <h2 id="intro-title">About this portfolio</h2>
+
+            <p class="measure">
+              I'm Shusant Kandel, a junior full stack developer working mainly
+              on the front end. This portfolio sets out what I can do across
+              five areas of web development, with a working example for each.
+              Rather than describe the techniques and leave it there, I built
+              the portfolio itself with the technologies it discusses, so the
+              site is both the explanation and the evidence.
+            </p>
+
+            <p class="measure">
+              Every page follows the same pattern. First the concept is
+              explained in plain terms and placed in context: what the
+              technology does, and why a developer reaches for it. Then there
+              is annotated source code. Then there is a live demonstration
+              that actually runs on the page, with a short note underneath
+              explaining what the demonstration proves. Nothing is a
+              screenshot, and nothing requires a server &mdash; opening
+              <code>index.html</code> in a browser is enough.
+            </p>
+
+            <h3 class="mt-4">How this portfolio is organised</h3>
+            <ul class="key-list">
+              <li>
+                <strong>Explanation first.</strong> Each topic opens with the
+                concept and the reason it exists, so the examples that follow
+                have something to attach to.
+              </li>
+              <li>
+                <strong>Commented code.</strong> Code samples are the real
+                code used on the site, not simplified rewrites, and the
+                comments explain the parts that are easy to get wrong.
+              </li>
+              <li>
+                <strong>Live demonstrations.</strong> Anything marked with a
+                green dot runs on the page. Change the inputs and the output
+                changes with them.
+              </li>
+              <li>
+                <strong>A note on what it shows.</strong> Every demo closes
+                with a short explanation of the specific point it demonstrates,
+                so the connection to the topic is explicit.
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">Technologies used</h3>
+              <table class="term-table mb-0">
+                <caption>Every technology in this project, and its role.</caption>
+                <thead>
+                  <tr><th scope="col">Technology</th><th scope="col">Role here</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">HTML5</th>
+                    <td>Structure and meaning of every page, using semantic
+                        elements and ARIA attributes.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CSS3</th>
+                    <td>All custom styling: the token system, theming,
+                        Flexbox and Grid layouts, transitions.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bootstrap 5</th>
+                    <td>Responsive grid, navbar, cards, modal, accordion and
+                        utility classes, loaded from a CDN.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">JavaScript (ES6)</th>
+                    <td>Theme switching, every interactive demo, form
+                        validation and DOM manipulation.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">No frameworks</th>
+                    <td>No React, no jQuery, no build step. This portfolio is
+                        about the fundamentals, so the fundamentals are what
+                        is on display.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section-block" id="topics" aria-labelledby="topics-title">
+      <div class="shell">
+        <p class="eyebrow">The five sections</p>
+        <h2 id="topics-title">Portfolio contents</h2>
+        <p class="lead mb-4">
+          Each card opens a full page on that topic, with its explanations,
+          code and live demonstrations.
+        </p>
+
+        <div class="row g-3 g-lg-4">
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <a class="card-panel topic-card" href="full-stack.html">
+              <span class="topic-number">SECTION 01</span>
+              <h3>What is Full Stack Development?</h3>
+              <p>
+                Frontend, backend, databases and how a request actually
+                travels between them. Includes an interactive three-tier
+                architecture diagram and a step-by-step request trace.
+              </p>
+              <span class="go-link">Read section <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <a class="card-panel topic-card" href="html.html">
+              <span class="topic-number">SECTION 02</span>
+              <h3>HTML</h3>
+              <p>
+                Document structure, elements, attributes, links, images,
+                lists, tables, forms, semantic markup and accessibility, plus
+                a live editor that renders your HTML as you type.
+              </p>
+              <span class="go-link">Read section <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <a class="card-panel topic-card" href="css.html">
+              <span class="topic-number">SECTION 03</span>
+              <h3>CSS</h3>
+              <p>
+                Selectors, the cascade, colour and type, the box model,
+                Flexbox, Grid, responsive design and transitions, with
+                sliders that rebuild each layout in front of you.
+              </p>
+              <span class="go-link">Read section <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <a class="card-panel topic-card" href="bootstrap.html">
+              <span class="topic-number">SECTION 04</span>
+              <h3>Bootstrap Framework</h3>
+              <p>
+                The CDN, containers, the 12-column grid, breakpoints,
+                buttons, cards, navbars, forms and utility classes, with a
+                live readout of the breakpoint you are currently in.
+              </p>
+              <span class="go-link">Read section <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <a class="card-panel topic-card" href="javascript.html">
+              <span class="topic-number">SECTION 05</span>
+              <h3>JavaScript</h3>
+              <p>
+                Variables, types, operators, conditionals, functions, loops,
+                arrays, objects, the DOM and events &mdash; demonstrated with
+                a counter, calculator, to-do list and validated form.
+              </p>
+              <span class="go-link">Read section <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="card-panel" style="border-style: dashed;">
+              <span class="topic-number">HOW IT FITS TOGETHER</span>
+              <h3>One site, five topics</h3>
+              <p>
+                The portfolio is itself the final demonstration. Its markup is
+                the HTML section, its stylesheet is the CSS section, its
+                layout is the Bootstrap section and its interactivity is the
+                JavaScript section &mdash; all sitting on the frontend half of
+                the stack described in Section&nbsp;1.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section-block band" aria-labelledby="demos-title">
+      <div class="shell">
+        <p class="eyebrow">Live demos</p>
+        <h2 id="demos-title">The working examples</h2>
+        <p class="lead mb-4">
+          Every section carries two or three examples that run in the browser.
+          Each link goes straight to that demonstration.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h4>Section 1 &mdash; Full Stack Development</h4>
+              <ul class="key-list mb-0">
+                <li><a href="full-stack.html#demo-architecture">Interactive three-tier architecture diagram</a></li>
+                <li><a href="full-stack.html#demo-request">Animated request / response trace</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h4>Section 2 &mdash; HTML</h4>
+              <ul class="key-list mb-0">
+                <li><a href="html.html#demo-playground">Live HTML editor with instant preview</a></li>
+                <li><a href="html.html#demo-table">Accessible data table</a></li>
+                <li><a href="html.html#demo-form">Form with native browser validation</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h4>Section 3 &mdash; CSS</h4>
+              <ul class="key-list mb-0">
+                <li><a href="css.html#demo-boxmodel">Box model visualiser with live sliders</a></li>
+                <li><a href="css.html#demo-flexbox">Flexbox playground</a></li>
+                <li><a href="css.html#demo-grid">CSS Grid page layout</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h4>Section 4 &mdash; Bootstrap</h4>
+              <ul class="key-list mb-0">
+                <li><a href="bootstrap.html#demo-breakpoint">Live breakpoint readout and responsive grid</a></li>
+                <li><a href="bootstrap.html#demo-components">Modal, accordion and alerts</a></li>
+                <li><a href="bootstrap.html#demo-form">Bootstrap form validation</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h4>Section 5 &mdash; JavaScript</h4>
+              <ul class="key-list mb-0">
+                <li><a href="javascript.html#demo-counter">Interactive counter</a></li>
+                <li><a href="javascript.html#demo-calculator">Working calculator</a></li>
+                <li><a href="javascript.html#demo-todo">To-do list with live statistics</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and built
+            from scratch with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h5>Reference material</h5>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+                   target="_blank" rel="noopener noreferrer">MDN &mdash; HTML reference</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                   target="_blank" rel="noopener noreferrer">MDN &mdash; CSS reference</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+                   target="_blank" rel="noopener noreferrer">MDN &mdash; JavaScript guide</a></li>
+            <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+                   target="_blank" rel="noopener noreferrer">Bootstrap 5.3 documentation</a></li>
+            <li><a href="https://www.w3.org/WAI/WCAG21/quickref/"
+                   target="_blank" rel="noopener noreferrer">WCAG 2.1 quick reference</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

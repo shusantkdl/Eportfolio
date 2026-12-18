@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What full stack development means, how
+    the frontend, backend and database fit together, and how a request travels
+    between them.">
+  <meta name="author" content="Shusant Kandel">
+  <title>What is Full Stack Development? | Shusant Kandel</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__fill"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="full-stack.html" aria-current="page">Full Stack</a></li>
+            <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="shell">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;&rsaquo;&nbsp; Section 1
+        </nav>
+        <p class="eyebrow">Section 01</p>
+        <h1 style="font-size: var(--step-3);">What is Full Stack Development?</h1>
+        <p class="lead">
+          The whole of a web application, from the button a user clicks to the
+          row that gets written in a database &mdash; and the journey in
+          between.
+        </p>
+      </div>
+    </header>
+
+    
+    <section class="section-block" id="definition" aria-labelledby="definition-title">
+      <div class="shell">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h2 id="definition-title">The definition</h2>
+
+            <p class="measure">
+              A <strong>full stack developer</strong> is someone who can work
+              on every layer of a web application rather than just one. The
+              word "stack" is the set of technologies piled on top of each
+              other to make a site work: the interface the user sees, the
+              server-side code that does the thinking, and the database that
+              remembers things between visits.
+            </p>
+
+            <p class="measure">
+              Splitting those layers is a matter of responsibility, not
+              difficulty. The <strong>frontend</strong> runs on the user's own
+              device and is responsible for presentation and interaction. The
+              <strong>backend</strong> runs on a server the user never sees
+              and is responsible for logic, rules and security. The
+              <strong>database</strong> is responsible for storing data so it
+              survives after the browser tab is closed. Full stack simply
+              means being able to move between all three, and &mdash; just as
+              importantly &mdash; understanding how they talk to one another.
+            </p>
+
+            <div class="callout">
+              <h4>Why employers ask for it</h4>
+              <p>
+                A developer who only knows one layer has to hand work over at
+                every boundary. A full stack developer can follow a feature
+                from the design through to the database change that makes it
+                possible, which is why the role is common in smaller teams
+                where one person owns a feature end to end.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">The three layers at a glance</h3>
+              <table class="term-table mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Layer</th>
+                    <th scope="col">Runs on</th>
+                    <th scope="col">Responsible for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Frontend</th>
+                    <td>The user's browser</td>
+                    <td>Layout, styling, interaction, input collection</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Backend</th>
+                    <td>A web server</td>
+                    <td>Business logic, authentication, APIs, validation</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Database</th>
+                    <td>A database server</td>
+                    <td>Storing and retrieving data permanently</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-architecture" aria-labelledby="arch-title">
+      <div class="shell">
+        <p class="eyebrow">Working example</p>
+        <h2 id="arch-title">Three-tier architecture, explored</h2>
+        <p class="lead mb-4">
+          The relationship between frontend, backend and database is the
+          central idea of this section, so it is worth seeing rather than only
+          reading. Select a tier below to see what it is responsible for.
+        </p>
+
+        <div class="demo-box">
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              Interactive architecture diagram
+            </h3>
+            <span class="demo-tag">Demo 1.1</span>
+          </div>
+
+          <div class="demo-body">
+            
+            <div class="arch-diagram" role="group" aria-label="Three-tier architecture diagram">
+
+              <button class="arch-tier is-active" type="button"
+                      data-tier="frontend" aria-pressed="true">
+                <div class="tier-icon" aria-hidden="true">🖥️</div>
+                <h4>Frontend</h4>
+                <p>Browser &middot; Client side</p>
+              </button>
+
+              <div class="arch-arrow" aria-hidden="true"><span>⇄</span></div>
+
+              <button class="arch-tier" type="button"
+                      data-tier="backend" aria-pressed="false">
+                <div class="tier-icon" aria-hidden="true">⚙️</div>
+                <h4>Backend</h4>
+                <p>Server &middot; Application logic</p>
+              </button>
+
+              <div class="arch-arrow" aria-hidden="true"><span>⇄</span></div>
+
+              <button class="arch-tier" type="button"
+                      data-tier="database" aria-pressed="false">
+                <div class="tier-icon" aria-hidden="true">🗄️</div>
+                <h4>Database</h4>
+                <p>Storage &middot; Persistence</p>
+              </button>
+            </div>
+
+            
+            <div class="arch-detail" id="archDetail" aria-live="polite">
+              
+            </div>
+          </div>
+
+          <div class="demo-note">
+            <p>
+              <strong>What this demonstrates.</strong> The three tiers are
+              separate programs, usually on separate machines, each with one
+              job. Note the direction of the arrows: the frontend never
+              reaches the database directly. It asks the backend, and the
+              backend decides whether that request is allowed before touching
+              any data. That single rule is what stops a user editing a price
+              in their browser and having the change accepted.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="frontend" aria-labelledby="frontend-title">
+      <div class="shell">
+        <h2 id="frontend-title">Frontend development</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <p class="measure">
+              The frontend, also called the client side, is everything that
+              runs inside the user's browser. Its job is to turn data into
+              something a person can read and act on, and to collect whatever
+              the person types or clicks. It is the only part of the
+              application the user ever experiences directly, so it carries
+              the whole impression of quality.
+            </p>
+
+            <p class="measure">
+              Three languages do the work, and they divide cleanly by
+              responsibility. This separation of concerns matters: when
+              styling lives in CSS rather than scattered through the HTML, one
+              change updates the whole site.
+            </p>
+
+            <ul class="key-list">
+              <li><strong>HTML</strong> &mdash; the structure and meaning of
+                  the content. What is a heading, what is a list, what is a
+                  form field.</li>
+              <li><strong>CSS</strong> &mdash; the presentation. Colour,
+                  spacing, typography, layout and how the page reflows on a
+                  smaller screen.</li>
+              <li><strong>JavaScript</strong> &mdash; the behaviour. Reacting
+                  to clicks, validating input, updating the page without a
+                  reload, requesting data from the backend.</li>
+            </ul>
+
+            <h4 class="mt-4">Common frontend tooling</h4>
+            <p class="measure" style="font-size: var(--step--1); color: var(--text-muted);">
+              Beyond the three core languages, production frontends often add
+              a CSS framework such as <strong>Bootstrap</strong> or Tailwind
+              to avoid rewriting common layout patterns, and a JavaScript
+              framework such as <strong>React</strong>, Vue or Angular to
+              manage complex interfaces made of reusable components. This
+              portfolio uses Bootstrap but deliberately no JavaScript
+              framework, because its purpose is to demonstrate the
+              fundamentals underneath them.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">frontend-example.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- The three frontend languages, each doing its own job --&gt;
+
+&lt;!-- HTML: structure and meaning --&gt;
+&lt;button id="greetBtn" class="greet"&gt;Say hello&lt;/button&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
+
+&lt;style&gt;
+  
+  .greet {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .greet:hover { background: #4338ca; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const btn = document.getElementById("greetBtn");
+  const out = document.getElementById("output");
+
+  btn.addEventListener("click", function () {
+    out.textContent = "Hello from the frontend.";
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="callout callout--ok">
+              <h4>The key limitation</h4>
+              <p>
+                Everything on the frontend is downloaded to the user's machine,
+                which means the user can read and change all of it. Nothing on
+                the frontend can be trusted or kept secret &mdash; no API
+                keys, no passwords, and no validation that the backend does
+                not repeat for itself.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="backend" aria-labelledby="backend-title">
+      <div class="shell">
+        <h2 id="backend-title">Backend development</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <p class="measure">
+              The backend, or server side, is the code that runs on a machine
+              the user cannot see or reach. It receives requests, decides what
+              they are allowed to do, applies the rules of the business, talks
+              to the database, and sends an answer back. Because the user
+              cannot tamper with it, it is where anything that must be correct
+              or secret belongs.
+            </p>
+
+            <h4>What the backend is responsible for</h4>
+            <ul class="key-list">
+              <li><strong>Authentication and authorisation</strong> &mdash;
+                  proving who a user is, and checking what they may do.</li>
+              <li><strong>Business logic</strong> &mdash; the rules of the
+                  application. Working out a total, applying a discount,
+                  refusing an overdrawn transfer.</li>
+              <li><strong>Validation, again</strong> &mdash; re-checking every
+                  input, because frontend validation is a convenience for
+                  honest users, not a defence against dishonest ones.</li>
+              <li><strong>Database access</strong> &mdash; reading and writing
+                  data, and keeping it consistent.</li>
+              <li><strong>Providing an API</strong> &mdash; a defined set of
+                  URLs the frontend can call to get or change data.</li>
+            </ul>
+
+            <table class="term-table">
+              <caption>Common backend languages and a framework for each.</caption>
+              <thead>
+                <tr><th scope="col">Language</th><th scope="col">Typical framework</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">JavaScript (Node.js)</th><td>Express</td></tr>
+                <tr><th scope="row">Python</th><td>Django, Flask</td></tr>
+                <tr><th scope="row">PHP</th><td>Laravel</td></tr>
+                <tr><th scope="row">C#</th><td>ASP.NET Core</td></tr>
+                <tr><th scope="row">Java</th><td>Spring Boot</td></tr>
+                <tr><th scope="row">Ruby</th><td>Ruby on Rails</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">server.js &mdash; Node.js with Express</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// A small backend API endpoint.
+
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/api/projects", async function (request, response) {
+
+  if (!request.headers.authorization) {
+    return response.status(401).json({ error: "Not signed in" });
+  }
+
+  const rows = await db.query(
+    "SELECT id, name, status FROM projects WHERE owner_id = ?",
+    [request.user.id]
+  );
+
+  response.json({ projects: rows });
+});
+
+app.listen(3000, function () {
+  console.log("API listening on port 3000");
+});</code></pre>
+            </div>
+
+            <div class="demo-note" style="border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <p>
+                <strong>Reading the example.</strong> The three numbered steps
+                are the shape of almost every backend endpoint: check
+                permission, fetch or change data, return a response. Notice
+                that the SQL query uses a placeholder rather than pasting the
+                user's ID into the string. Building a query by joining strings
+                together is how SQL injection attacks succeed, and it is one
+                of the most common serious mistakes in backend code.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="databases" aria-labelledby="db-title">
+      <div class="shell">
+        <h2 id="db-title">Databases</h2>
+
+        <p class="measure">
+          A database is where an application keeps information that has to
+          outlive a single visit. Without one, everything a user does would
+          disappear the moment the page closed. Databases are managed by
+          dedicated software &mdash; a database management system &mdash;
+          which handles storage, searching, and making sure two people editing
+          the same record at once does not corrupt it.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">Relational (SQL)</h3>
+              <p style="color: var(--text-muted);">
+                Data is stored in tables of rows and columns, with a fixed
+                structure defined in advance. Tables are linked to each other
+                through keys, so a customer row can point at the orders they
+                have placed without duplicating the order details.
+              </p>
+              <ul class="key-list mb-3">
+                <li>Examples: <strong>MySQL</strong>, PostgreSQL, SQLite,
+                    Microsoft SQL Server</li>
+                <li>Queried with <strong>SQL</strong>, a language designed for
+                    asking questions of structured data</li>
+                <li>Strong guarantees that data stays consistent, which is why
+                    banking and booking systems use them</li>
+              </ul>
+
+              <div class="code-wrap mb-0">
+                <div class="code-head">
+                  <span class="code-file">query.sql</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="js">-- Join two tables to list each customer's orders
+SELECT customers.name, orders.reference
+FROM   customers
+JOIN   order_lines ON order_lines.customer_id = customers.id
+JOIN   orders      ON orders.id = order_lines.order_id
+WHERE  customers.id = 42;</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">Non-relational (NoSQL)</h3>
+              <p style="color: var(--text-muted);">
+                Data is stored as flexible documents rather than fixed rows.
+                Two documents in the same collection can have different fields,
+                which suits data whose shape is not known in advance or
+                changes often.
+              </p>
+              <ul class="key-list mb-3">
+                <li>Examples: <strong>MongoDB</strong>, Firebase Firestore,
+                    Redis, Cassandra</li>
+                <li>Documents usually look like JSON, so they map neatly onto
+                    JavaScript objects</li>
+                <li>Easier to scale across many servers, at the cost of some
+                    of the consistency guarantees SQL provides</li>
+              </ul>
+
+              <div class="code-wrap mb-0">
+                <div class="code-head">
+                  <span class="code-file">document.json</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="js">{
+  "_id": "c42",
+  "name": "A. Customer",
+  "orders": [
+    { "reference": "ORD-1041", "status": "shipped" },
+    { "reference": "ORD-1098", "status": "processing" }
+  ],
+  "lastLogin": "2026-02-14T09:30:00Z"
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout mt-4">
+          <h4>Choosing between them</h4>
+          <p>
+            Neither is better in general. The question is whether the data has
+            a stable structure with important relationships between records
+            &mdash; which favours SQL &mdash; or whether it is varied,
+            document-shaped and changing fast, which favours NoSQL. Large
+            applications frequently use both, with a relational database for
+            core records and a key-value store such as Redis for caching.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-request" aria-labelledby="request-title">
+      <div class="shell">
+        <h2 id="request-title">Client&ndash;server architecture: following one request</h2>
+
+        <p class="measure">
+          The client&ndash;server model is the arrangement underneath every
+          website. The <strong>client</strong> &mdash; usually a browser
+          &mdash; asks for something. The <strong>server</strong> listens for
+          such requests, works out a reply, and sends it back. The two
+          communicate over <strong>HTTP</strong>, a protocol that defines the
+          shape of those messages, and they are otherwise completely
+          independent programs that may be written in different languages on
+          different continents.
+        </p>
+
+        <p class="measure">
+          HTTP is <em>stateless</em>: the server does not remember the
+          previous request. Anything that needs to persist between requests
+          &mdash; being signed in, for instance &mdash; must be carried along
+          each time, usually in a cookie or a token. That constraint explains
+          a great deal about how web applications are built.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <h4>The common HTTP methods</h4>
+            <table class="term-table">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Means</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">GET</th><td>Fetch something, changing nothing</td></tr>
+                <tr><th scope="row">POST</th><td>Create something new</td></tr>
+                <tr><th scope="row">PUT / PATCH</th><td>Update something that exists</td></tr>
+                <tr><th scope="row">DELETE</th><td>Remove something</td></tr>
+              </tbody>
+            </table>
+
+            <h4 class="mt-4">Status codes worth knowing</h4>
+            <table class="term-table">
+              <thead>
+                <tr><th scope="col">Code</th><th scope="col">Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">200</th><td>OK &mdash; it worked</td></tr>
+                <tr><th scope="row">201</th><td>Created &mdash; the new record exists</td></tr>
+                <tr><th scope="row">400</th><td>Bad request &mdash; the client sent something invalid</td></tr>
+                <tr><th scope="row">401 / 403</th><td>Not signed in / not allowed</td></tr>
+                <tr><th scope="row">404</th><td>Not found</td></tr>
+                <tr><th scope="row">500</th><td>Server error &mdash; the backend broke</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="demo-box" style="margin-bottom: 0;">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Request / response trace
+                </h3>
+                <span class="demo-tag">Demo 1.2</span>
+              </div>
+
+              <div class="demo-body">
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  Press the button to watch a single "save a to-do item"
+                  request travel through all three tiers and back. Each line
+                  appears in the order the real steps would happen.
+                </p>
+
+                <div class="control-row">
+                  <button class="demo-btn demo-btn--primary" id="traceRun" type="button">
+                    Run the request
+                  </button>
+                  <button class="demo-btn" id="traceFail" type="button">
+                    Run with a validation failure
+                  </button>
+                  <button class="demo-btn" id="traceClear" type="button">Clear</button>
+                </div>
+
+                <div class="trace-log" id="traceLog" aria-live="polite"
+                     role="log" aria-label="Request trace output"></div>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> The sequence shows
+                  the division of labour in practice. The frontend collects
+                  and sends; the backend decides; the database stores; and the
+                  response travels back along the same path for the frontend
+                  to render. Running the failing version shows why the backend
+                  must validate independently: the request is rejected with a
+                  400 before the database is ever involved, so bad data never
+                  reaches storage.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-wrap mt-4">
+          <div class="code-head">
+            <span class="code-file">The same exchange in code</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+<pre><code data-lang="js">// ---- FRONTEND (runs in the browser) ----------------------------
+
+async function saveTask(text) {
+  const response = await fetch("/api/tasks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: text })
+  });
+
+  if (!response.ok) {
+    const problem = await response.json();
+    throw new Error(problem.error);
+  }
+
+  return await response.json();
+}
+
+app.post("/api/tasks", async function (request, response) {
+  const title = request.body.title;
+
+  if (!title || title.trim() === "") {
+    return response.status(400).json({ error: "Title is required" });
+  }
+
+  const saved = await db.query(
+    "INSERT INTO tasks (title, user_id) VALUES (?, ?)",
+    [title.trim(), request.user.id]
+  );
+
+  response.status(201).json({ id: saved.insertId, title: title.trim() });
+});</code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="stacks" aria-labelledby="stacks-title">
+      <div class="shell">
+        <h2 id="stacks-title">Technology stacks and real-world examples</h2>
+
+        <p class="measure">
+          Because the layers must work together, certain combinations have
+          become standard and are referred to by acronym. Knowing the
+          well-known stacks is useful mainly as shorthand &mdash; a job advert
+          saying "MERN" is describing four specific technologies in one word.
+        </p>
+
+        <div class="row g-3 mt-2">
+          <div class="col-md-6 col-lg-3">
+            <div class="card-panel">
+              <span class="topic-number">MERN</span>
+              <h4 class="mt-2">JavaScript throughout</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                MongoDB, Express, React, Node.js. One language across the whole
+                stack, which is why it is popular for teams who want everyone
+                able to work anywhere in the codebase.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card-panel">
+              <span class="topic-number">LAMP</span>
+              <h4 class="mt-2">The long-established stack</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                Linux, Apache, MySQL, PHP. Decades old, extremely well
+                documented and cheap to host. WordPress runs on it, which is a
+                substantial share of the entire web.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card-panel">
+              <span class="topic-number">DJANGO</span>
+              <h4 class="mt-2">Python, batteries included</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                Django with PostgreSQL. Ships with an admin interface, user
+                accounts and security defaults already built, so a working
+                application appears quickly.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card-panel">
+              <span class="topic-number">.NET</span>
+              <h4 class="mt-2">Enterprise C#</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                ASP.NET Core with SQL Server. Common in large organisations,
+                with strong typing and tooling that suits big codebases and
+                long-lived systems.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-5">What this looks like in applications people use</h3>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-4">
+            <div class="card-panel">
+              <h4>An online shop</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                The <strong>frontend</strong> renders the product grid and the
+                basket. The <strong>backend</strong> recalculates the total
+                from its own prices, checks the stock level and talks to the
+                payment provider. The <strong>database</strong> holds products,
+                stock, orders and addresses. The price shown in the browser is
+                never trusted at checkout &mdash; the server looks it up again,
+                which is why editing it in developer tools achieves nothing.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card-panel">
+              <h4>A booking system</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                The <strong>frontend</strong> shows the calendar and the
+                booking form. The <strong>backend</strong> authenticates the
+                customer, checks the slot is still free before accepting it,
+                and decides who can see which bookings. The
+                <strong>database</strong> stores customers, slots and bookings,
+                with relationships linking people to reservations.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card-panel">
+              <h4>A social feed</h4>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                The <strong>frontend</strong> renders posts and sends new ones
+                as the user scrolls. The <strong>backend</strong> builds each
+                person's feed, applies privacy rules and filters blocked
+                accounts. The <strong>database</strong> holds posts, follows
+                and likes &mdash; often with a cache in front, because the same
+                feed is requested far more often than it changes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--ok mt-4">
+          <h4>Where this portfolio sits</h4>
+          <p>
+            This site is a frontend-only application: HTML for structure, CSS
+            and Bootstrap for presentation, JavaScript for behaviour. It has
+            no backend and no database, which is exactly why the to-do list in
+            the JavaScript section forgets its items when the page reloads. That
+            limitation is not a bug to apologise for &mdash; it is a working
+            demonstration of what a database is actually for, and of the
+            boundary this section describes.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="html.html">Next: Section 2 &mdash; HTML</a>
+          <a class="btn btn-ghost" href="index.html">Back to contents</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and
+            built from scratch with HTML5, CSS3, Bootstrap 5 and vanilla
+            JavaScript.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#definition">The definition</a></li>
+            <li><a href="#demo-architecture">Architecture diagram</a></li>
+            <li><a href="#frontend">Frontend</a></li>
+            <li><a href="#backend">Backend</a></li>
+            <li><a href="#databases">Databases</a></li>
+            <li><a href="#demo-request">Request trace</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>

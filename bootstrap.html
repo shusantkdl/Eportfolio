@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Bootstrap 5 framework — the CDN,
+    containers, the 12-column grid, breakpoints, components, forms and utility
+    classes, with live examples.">
+  <meta name="author" content="Shusant Kandel">
+  <title>Bootstrap Framework | Shusant Kandel</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__fill"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="full-stack.html">Full Stack</a></li>
+            <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="shell">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;&rsaquo;&nbsp; Section 4
+        </nav>
+        <p class="eyebrow">Section 04</p>
+        <h1 style="font-size: var(--step-3);">Bootstrap Framework</h1>
+        <p class="lead">
+          A library of ready-made CSS and JavaScript components, and the
+          reason a responsive layout can be built in minutes rather than
+          hours.
+        </p>
+      </div>
+    </header>
+
+    
+    <section class="section-block" id="what" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h2 id="what-title">What Bootstrap is, and why use it</h2>
+
+            <p class="measure">
+              <strong>Bootstrap</strong> is a frontend framework: a large
+              stylesheet, plus a JavaScript file, containing pre-written
+              styles for the layouts and components almost every site needs.
+              It was built at Twitter and released publicly in 2011, and it
+              remains one of the most widely used frontend libraries on the
+              web. The current version is <strong>Bootstrap&nbsp;5</strong>,
+              which dropped the jQuery dependency earlier versions required.
+            </p>
+
+            <p class="measure">
+              Using it means adding classes to HTML rather than writing CSS.
+              <code>class="row"</code> and <code>class="col-md-6"</code>
+              produce a two-column layout that collapses to one column on a
+              phone, with no stylesheet of your own involved.
+            </p>
+
+            <h4 class="mt-4">The honest case for it</h4>
+            <ul class="key-list">
+              <li><strong>Speed.</strong> A responsive grid, a working
+                  navigation bar and a set of form styles are available
+                  immediately rather than after an afternoon of CSS.</li>
+              <li><strong>Consistency.</strong> Every button, card and input
+                  shares the same spacing scale and type scale, so a site
+                  looks coherent without a designer enforcing it.</li>
+              <li><strong>Cross-browser reliability.</strong> The awkward
+                  differences between browsers have already been found and
+                  worked around by a large community.</li>
+              <li><strong>Accessibility defaults.</strong> Components ship with
+                  sensible ARIA attributes and keyboard behaviour, which is
+                  easy to get wrong when writing from scratch.</li>
+              <li><strong>Documentation and familiarity.</strong> The
+                  documentation is thorough, and another developer joining the
+                  project most likely already knows the class names.</li>
+            </ul>
+
+            <h4 class="mt-4">And the case against</h4>
+            <ul class="key-list">
+              <li><strong>Sites can look alike.</strong> Used without
+                  customisation, Bootstrap has a recognisable appearance.
+                  This portfolio uses its grid and components but restyles
+                  them through <code>css/style.css</code> so the result does
+                  not look like the default template.</li>
+              <li><strong>Markup gets busy.</strong> A heavily utility-classed
+                  element can carry eight or ten class names, which moves
+                  styling decisions back into the HTML.</li>
+              <li><strong>Weight.</strong> The full CSS file is around
+                  200&nbsp;KB minified, and a small site uses a fraction of
+                  it. In production this is solved by compiling only the
+                  components in use.</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">What is in the box</h3>
+              <table class="term-table mb-0">
+                <thead>
+                  <tr><th scope="col">Part</th><th scope="col">Provides</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Layout</th><td>Containers, the 12-column grid, breakpoints</td></tr>
+                  <tr><th scope="row">Content</th><td>Reset styles, typography, tables, images</td></tr>
+                  <tr><th scope="row">Forms</th><td>Inputs, selects, checkboxes, validation states</td></tr>
+                  <tr><th scope="row">Components</th><td>Buttons, cards, navbars, modals, accordions, alerts, badges</td></tr>
+                  <tr><th scope="row">Utilities</th><td>Single-purpose classes for spacing, colour, display, flex</td></tr>
+                  <tr><th scope="row">JavaScript</th><td>Behaviour for the interactive components</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout--ok mt-3">
+              <h4>Already in use site-wide</h4>
+              <p>
+                The navigation bar at the top of every page in this portfolio
+                is a Bootstrap navbar, and every page uses its grid. The
+                hamburger menu that appears when this window is narrower than
+                992&nbsp;px is Bootstrap's collapse component. The demos below
+                isolate specific features, but the framework is already in use
+                across the whole site.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="cdn" aria-labelledby="cdn-title">
+      <div class="shell">
+        <h2 id="cdn-title">Including Bootstrap: the CDN</h2>
+
+        <p class="measure">
+          A <strong>CDN</strong> (Content Delivery Network) is a network of
+          servers spread around the world that host common files. Linking to
+          Bootstrap from a CDN means no download, no files to manage, and a
+          copy served from a location near the user. If a visitor has already
+          loaded the same Bootstrap version elsewhere, their browser may have
+          it cached already.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">The exact lines used on every page of this portfolio</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;!-- In &lt;head&gt;: the CSS.
+     It goes BEFORE css/style.css so that our own rules can
+     override Bootstrap's — later rules win on equal
+     specificity. --&gt;
+&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+  crossorigin="anonymous"&gt;
+
+&lt;link rel="stylesheet" href="css/style.css"&gt;
+
+
+&lt;!-- At the END of &lt;body&gt;: the JavaScript bundle.
+     "bundle" includes Popper, which the dropdown, tooltip
+     and popover components depend on for positioning. --&gt;
+&lt;script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <table class="term-table">
+              <caption>What each attribute on those tags does.</caption>
+              <thead>
+                <tr><th scope="col">Attribute</th><th scope="col">Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>href</code> / <code>src</code></th>
+                  <td>The file's address, including the exact version number
+                      (<code>5.3.3</code>) so a future update cannot silently
+                      change the site.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>integrity</code></th>
+                  <td>Subresource Integrity &mdash; a cryptographic hash of the
+                      expected file. The browser refuses to run the file if it
+                      does not match, so a compromised CDN cannot inject code.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>crossorigin</code></th>
+                  <td>Required for the integrity check to work on a file from
+                      another domain.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>.min.</code></th>
+                  <td>The minified build &mdash; identical code with the
+                      whitespace and comments stripped, so it downloads faster.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout--warn">
+              <h4>The trade-off</h4>
+              <p>
+                A CDN needs an internet connection. Opened offline, this
+                portfolio still loads &mdash; the HTML, the custom CSS and all
+                the JavaScript demos are local files &mdash; but the Bootstrap
+                layer will be missing, so spacing and the grid will look
+                plain. The alternative is downloading Bootstrap into the
+                project folder, which works offline at the cost of losing
+                shared caching.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-grid" aria-labelledby="grid-title">
+      <div class="shell">
+        <p class="eyebrow">Working example</p>
+        <h2 id="grid-title">Containers, the grid and breakpoints</h2>
+
+        <p class="measure">
+          Bootstrap's layout system has three parts that always work together:
+          a <strong>container</strong> sets the maximum width and the outer
+          padding, a <strong>row</strong> creates a horizontal group, and
+          <strong>columns</strong> divide that row into up to twelve units.
+          Twelve is used because it divides cleanly by 2, 3, 4 and 6, so
+          halves, thirds, quarters and sixths are all possible.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <h4>Containers</h4>
+            <table class="term-table">
+              <thead>
+                <tr><th scope="col">Class</th><th scope="col">Behaviour</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>.container</code></th><td>Fixed maximum width that steps down at each breakpoint</td></tr>
+                <tr><th scope="row"><code>.container-fluid</code></th><td>Always the full width of the viewport</td></tr>
+                <tr><th scope="row"><code>.container-md</code></th><td>Full width until the md breakpoint, fixed above it</td></tr>
+              </tbody>
+            </table>
+
+            <h4 class="mt-4">The five breakpoints</h4>
+            <table class="term-table">
+              <caption>Each prefix applies from its width <em>upwards</em>.</caption>
+              <thead>
+                <tr><th scope="col">Prefix</th><th scope="col">From</th><th scope="col">Typical device</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">(none)</th><td>0px</td><td>Phone, portrait</td></tr>
+                <tr><th scope="row"><code>sm</code></th><td>576px</td><td>Phone, landscape</td></tr>
+                <tr><th scope="row"><code>md</code></th><td>768px</td><td>Tablet</td></tr>
+                <tr><th scope="row"><code>lg</code></th><td>992px</td><td>Laptop</td></tr>
+                <tr><th scope="row"><code>xl</code></th><td>1200px</td><td>Desktop</td></tr>
+                <tr><th scope="row"><code>xxl</code></th><td>1400px</td><td>Large desktop</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout">
+              <h4>Reading a column class</h4>
+              <p>
+                <code>col-md-6</code> means "from the md breakpoint upwards,
+                take 6 of the 12 columns". Below md it is not mentioned, so it
+                falls back to full width. That is mobile-first thinking
+                expressed as a class name: describe the small screen by
+                default, then widen.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="demo-box" id="demo-breakpoint">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Live breakpoint readout
+                </h3>
+                <span class="demo-tag">Demo 4.1</span>
+              </div>
+              <div class="demo-body">
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  Resize this window and watch the active breakpoint change.
+                  The grid underneath changes with it.
+                </p>
+
+                <div class="bp-readout mb-3" id="bpReadout" aria-live="polite">
+                  <span>Viewport:</span>
+                  <span class="bp-width" id="bpWidth">&ndash;</span>
+                  <span>&middot; active:</span>
+                  <span class="bp-chip" data-bp="xs">xs</span>
+                  <span class="bp-chip" data-bp="sm">sm</span>
+                  <span class="bp-chip" data-bp="md">md</span>
+                  <span class="bp-chip" data-bp="lg">lg</span>
+                  <span class="bp-chip" data-bp="xl">xl</span>
+                  <span class="bp-chip" data-bp="xxl">xxl</span>
+                </div>
+
+                
+                <div class="row g-2">
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="bs-demo-block">col-12 col-sm-6 col-lg-3</div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="bs-demo-block">col-12 col-sm-6 col-lg-3</div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="bs-demo-block">col-12 col-sm-6 col-lg-3</div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="bs-demo-block">col-12 col-sm-6 col-lg-3</div>
+                  </div>
+                </div>
+
+                <div class="row g-2 mt-1">
+                  <div class="col-8">
+                    <div class="bs-demo-block bs-demo-block--alt">col-8 &mdash; two thirds</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="bs-demo-block bs-demo-block--alt">col-4</div>
+                  </div>
+                </div>
+
+                <div class="row g-2 mt-1">
+                  <div class="col">
+                    <div class="bs-demo-block">col</div>
+                  </div>
+                  <div class="col">
+                    <div class="bs-demo-block">col &mdash; equal widths, no number needed</div>
+                  </div>
+                  <div class="col">
+                    <div class="bs-demo-block">col</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> The first row holds
+                  four columns that are full width on a phone, two per row from
+                  576&nbsp;px, and four across from 992&nbsp;px &mdash; three
+                  layouts from one set of class names, with no media queries
+                  written by hand. The breakpoint readout above is JavaScript
+                  reading <code>window.innerWidth</code>, included so the
+                  change is visible rather than something you have to take on
+                  trust.
+                </p>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">The markup behind the demo above</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;div class="container"&gt;
+  &lt;div class="row g-2"&gt;
+    &lt;!-- col-12  : full width below 576px
+         col-sm-6 : half width from 576px
+         col-lg-3 : a quarter from 992px        --&gt;
+    &lt;div class="col-12 col-sm-6 col-lg-3"&gt;...&lt;/div&gt;
+    &lt;div class="col-12 col-sm-6 col-lg-3"&gt;...&lt;/div&gt;
+    &lt;div class="col-12 col-sm-6 col-lg-3"&gt;...&lt;/div&gt;
+    &lt;div class="col-12 col-sm-6 col-lg-3"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Columns in one row should total 12 --&gt;
+  &lt;div class="row g-2"&gt;
+    &lt;div class="col-8"&gt;two thirds&lt;/div&gt;
+    &lt;div class="col-4"&gt;one third&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Plain .col shares the space equally --&gt;
+  &lt;div class="row g-2"&gt;
+    &lt;div class="col"&gt;equal&lt;/div&gt;
+    &lt;div class="col"&gt;equal&lt;/div&gt;
+    &lt;div class="col"&gt;equal&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- g-2 is the gutter (gap) utility: g-0 removes gutters
+     entirely, g-5 makes them wide. --&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-components" aria-labelledby="comp-title">
+      <div class="shell">
+        <h2 id="comp-title">Components</h2>
+
+        <p class="measure">
+          Components are the pre-built interface pieces. The ones below are
+          running live, with Bootstrap's own classes and no custom styling on
+          top, so the framework's defaults are visible.
+        </p>
+
+        
+        
+        
+        
+        <div class="demo-box">
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              Modal, accordion and alerts
+            </h3>
+            <span class="demo-tag">Demo 4.2</span>
+          </div>
+          <div class="demo-body">
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <h4 style="font-size:1rem;">Modal dialog</h4>
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  A dialog that traps focus while open and closes on Escape.
+                </p>
+                <button type="button" class="btn btn-primary mb-3"
+                        data-bs-toggle="modal" data-bs-target="#demoModal">
+                  Open the modal
+                </button>
+
+                <h4 style="font-size:1rem;">Alerts</h4>
+                <div class="alert alert-success" role="alert">
+                  <strong>Success.</strong> The <code>role="alert"</code>
+                  makes a screen reader announce this immediately.
+                </div>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  <strong>Dismissible.</strong> The close button needs no code.
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"
+                          aria-label="Close"></button>
+                </div>
+                <div class="alert alert-info mb-0" role="alert">
+                  <strong>Progress bar below.</strong>
+                  <div class="progress mt-2" role="progressbar"
+                       aria-label="Example progress" aria-valuenow="72"
+                       aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 72%">72%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <h4 style="font-size:1rem;">Accordion</h4>
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  Collapsible panels, with only one open at a time.
+                </p>
+                <div class="accordion" id="demoAccordion">
+                  <div class="accordion-item">
+                    <h5 class="accordion-header">
+                      <button class="accordion-button" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#acc1"
+                              aria-expanded="true" aria-controls="acc1">
+                        Why 12 columns?
+                      </button>
+                    </h5>
+                    <div id="acc1" class="accordion-collapse collapse show"
+                         data-bs-parent="#demoAccordion">
+                      <div class="accordion-body" style="font-size: var(--step--1);">
+                        Because 12 divides evenly by 2, 3, 4 and 6, so halves,
+                        thirds, quarters and sixths are all whole numbers of
+                        columns. A 10-column grid could not do thirds.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h5 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#acc2"
+                              aria-expanded="false" aria-controls="acc2">
+                        Does Bootstrap 5 need jQuery?
+                      </button>
+                    </h5>
+                    <div id="acc2" class="accordion-collapse collapse"
+                         data-bs-parent="#demoAccordion">
+                      <div class="accordion-body" style="font-size: var(--step--1);">
+                        No. Versions up to Bootstrap 4 required it; version 5
+                        is written in plain JavaScript, which is one less
+                        dependency and a smaller download.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h5 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#acc3"
+                              aria-expanded="false" aria-controls="acc3">
+                        Can Bootstrap be customised?
+                      </button>
+                    </h5>
+                    <div id="acc3" class="accordion-collapse collapse"
+                         data-bs-parent="#demoAccordion">
+                      <div class="accordion-body" style="font-size: var(--step--1);">
+                        Yes, in three ways: overriding its CSS variables,
+                        writing your own rules after it in the cascade, or
+                        recompiling it from its Sass source with your own
+                        settings. This portfolio uses the second approach.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-note">
+            <p>
+              <strong>What this demonstrates.</strong> Four interactive
+              components &mdash; modal, dismissible alert, progress bar and
+              accordion &mdash; with no JavaScript written for any of them.
+              Everything is driven by <code>data-bs-*</code> attributes read by
+              Bootstrap's bundle. The <code>data-bs-parent</code> on the
+              accordion panels is what makes opening one close the others.
+            </p>
+          </div>
+        </div>
+
+        
+        <div class="modal fade" id="demoModal" tabindex="-1"
+             aria-labelledby="demoModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="demoModalLabel">A Bootstrap modal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <p>
+                  This dialog is doing several things that are awkward to build
+                  from scratch: it has darkened the page behind it, moved
+                  keyboard focus inside itself and trapped it there, stopped the
+                  page behind from scrolling, and bound the Escape key to close.
+                </p>
+                <p class="mb-0" style="font-size: var(--step--1); color: var(--text-muted);">
+                  Try pressing Tab repeatedly &mdash; focus cycles within the
+                  dialog rather than escaping to the page behind it. That
+                  behaviour is a requirement of an accessible dialog, and
+                  getting it right by hand takes real effort.
+                </p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-form" aria-labelledby="bsform-title">
+      <div class="shell">
+        <h2 id="bsform-title">Bootstrap forms and validation</h2>
+
+        <p class="measure">
+          Bootstrap restyles every form control and adds a validation display
+          system. The <code>needs-validation</code> class plus the
+          <code>novalidate</code> attribute suppresses the browser's own
+          message bubbles and shows Bootstrap's inline feedback instead, which
+          is styled to match the rest of the interface.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Validated Bootstrap form
+                </h3>
+                <span class="demo-tag">Demo 4.3</span>
+              </div>
+              <div class="demo-body">
+                <p style="font-size: var(--step--1); color: var(--text-muted);">
+                  Submit it empty to see the invalid state, then fill it in
+                  correctly to see the valid state.
+                </p>
+
+                
+                <form class="row g-3 needs-validation" novalidate id="bsForm">
+                  <div class="col-md-6">
+                    <label for="bsFirst" class="form-label">First name</label>
+                    <input type="text" class="form-control" id="bsFirst" required>
+                    <div class="valid-feedback">Looks good.</div>
+                    <div class="invalid-feedback">Please enter your first name.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="bsLast" class="form-label">Last name</label>
+                    <input type="text" class="form-control" id="bsLast" required>
+                    <div class="valid-feedback">Looks good.</div>
+                    <div class="invalid-feedback">Please enter your last name.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="bsEmail" class="form-label">Email</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text" id="bsEmailAddon">@</span>
+                      <input type="email" class="form-control" id="bsEmail"
+                             aria-describedby="bsEmailAddon" required>
+                      <div class="invalid-feedback">Enter a valid email address.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-7">
+                    <label for="bsCourse" class="form-label">Project type</label>
+                    <select class="form-select" id="bsCourse" required>
+                      <option selected disabled value="">Choose&hellip;</option>
+                      <option>Landing page</option>
+                      <option>Web application</option>
+                      <option>Design system</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose a project type.</div>
+                  </div>
+
+                  <div class="col-md-5">
+                    <label for="bsYear" class="form-label">Priority</label>
+                    <input type="number" class="form-control" id="bsYear"
+                           min="1" max="4" required>
+                    <div class="invalid-feedback">Enter a priority from 1 to 4.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="bsRange" class="form-label">
+                      Confidence with Bootstrap
+                    </label>
+                    <input type="range" class="form-range" id="bsRange"
+                           min="0" max="10" value="7">
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox"
+                             id="bsAgree" required>
+                      <label class="form-check-label" for="bsAgree">
+                        I agree to the terms
+                      </label>
+                      <div class="invalid-feedback">You must agree before submitting.</div>
+                    </div>
+                    <div class="form-check form-switch mt-2">
+                      <input class="form-check-input" type="checkbox" role="switch" id="bsSwitch">
+                      <label class="form-check-label" for="bsSwitch">
+                        A switch, which is a restyled checkbox
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Submit form</button>
+                    <button class="btn btn-outline-secondary" type="reset" id="bsReset">Reset</button>
+                  </div>
+                </form>
+              </div>
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> Bootstrap's
+                  validation classes (<code>.was-validated</code>,
+                  <code>.valid-feedback</code>,
+                  <code>.invalid-feedback</code>) working with the browser's
+                  own constraint validation API. The nine lines of JavaScript
+                  below do nothing except add one class on submit &mdash;
+                  every message, colour and icon comes from Bootstrap's
+                  stylesheet reacting to the browser's
+                  <code>:invalid</code> state.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">bootstrap-form.html</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="html">&lt;form class="row g-3 needs-validation" novalidate&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;label for="bsFirst" class="form-label"&gt;First name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="bsFirst" required&gt;
+    &lt;div class="valid-feedback"&gt;Looks good.&lt;/div&gt;
+    &lt;div class="invalid-feedback"&gt;Please enter it.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- input-group joins an add-on to a control --&gt;
+  &lt;div class="input-group has-validation"&gt;
+    &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+    &lt;input type="email" class="form-control" required&gt;
+  &lt;/div&gt;
+
+  &lt;!-- form-check wraps a checkbox with its label --&gt;
+  &lt;div class="form-check"&gt;
+    &lt;input class="form-check-input" type="checkbox"
+           id="bsAgree" required&gt;
+    &lt;label class="form-check-label" for="bsAgree"&gt;
+      I agree
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">The script that drives it</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// Bootstrap's documented validation pattern, in full.
+
+var forms = document.querySelectorAll(".needs-validation");
+
+Array.prototype.slice.call(forms).forEach(function (form) {
+  form.addEventListener("submit", function (event) {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    form.classList.add("was-validated");
+  }, false);
+});</code></pre>
+            </div>
+
+            <h4>Utility classes</h4>
+            <p class="measure" style="font-size: var(--step--1); color: var(--text-muted);">
+              Utilities are single-purpose classes that save writing a rule for
+              a one-off adjustment. They follow a consistent naming pattern, so
+              once the system is understood the class names can largely be
+              guessed.
+            </p>
+
+            <table class="term-table">
+              <caption>The utility patterns used most in this portfolio.</caption>
+              <thead>
+                <tr><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Effect</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Spacing</th><td><code>mt-3</code>, <code>p-4</code>, <code>mb-0</code></td><td>margin/padding, side, step 0&ndash;5</td></tr>
+                <tr><th scope="row">Display</th><td><code>d-flex</code>, <code>d-none</code>, <code>d-lg-block</code></td><td>the display property, per breakpoint</td></tr>
+                <tr><th scope="row">Flex</th><td><code>justify-content-between</code>, <code>align-items-center</code></td><td>Flexbox alignment</td></tr>
+                <tr><th scope="row">Gap</th><td><code>gap-2</code>, <code>g-3</code></td><td>space between flex or grid children</td></tr>
+                <tr><th scope="row">Text</th><td><code>text-center</code>, <code>text-body-secondary</code></td><td>alignment and colour</td></tr>
+                <tr><th scope="row">Sizing</th><td><code>w-100</code>, <code>h-100</code></td><td>width and height as a percentage</td></tr>
+                <tr><th scope="row">Order</th><td><code>order-1</code>, <code>order-lg-3</code></td><td>visual order of flex items</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout">
+              <h4>A real example from this site</h4>
+              <p>
+                The navigation bar uses
+                <code>d-flex align-items-center justify-content-between w-100</code>
+                &mdash; four utilities that replace a CSS rule entirely. The
+                theme toggle uses <code>order-1 order-lg-3</code>, which is why
+                it sits before the hamburger button on a phone but after the
+                links on a laptop.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="javascript.html">Next: Section 5 &mdash; JavaScript</a>
+          <a class="btn btn-ghost" href="css.html">Previous section</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and
+            built from scratch with HTML5, CSS3, Bootstrap 5 and vanilla
+            JavaScript.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#what">What Bootstrap is</a></li>
+            <li><a href="#cdn">The CDN</a></li>
+            <li><a href="#demo-grid">Grid and breakpoints</a></li>
+            <li><a href="#demo-components">Components</a></li>
+            <li><a href="#demo-form">Forms and utilities</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/demos.js"></script>
+
+  
+  <script>
+    (function () {
+      "use strict";
+
+      var forms = document.querySelectorAll(".needs-validation");
+
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          } else {
+            event.preventDefault();
+          }
+
+          form.classList.add("was-validated");
+        }, false);
+      });
+
+      var resetBtn = document.getElementById("bsReset");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          var form = document.getElementById("bsForm");
+          if (form) form.classList.remove("was-validated");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

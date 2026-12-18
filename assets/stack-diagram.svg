@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A simple three-tier diagram drawn as SVG so the <img> example in
+     Section 2 works offline with no external files or downloads. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260"
+     role="img" aria-label="Diagram of the three tiers of a web application">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="420" height="260" rx="14" fill="#0f172a"/>
+
+  <rect x="40" y="26" width="340" height="56" rx="10" fill="url(#g1)"/>
+  <text x="210" y="52" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="15" font-weight="700" fill="#fff">Frontend</text>
+  <text x="210" y="70" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="11" fill="#e0e7ff">HTML · CSS · JavaScript (the browser)</text>
+
+  <path d="M210 82 L210 102" stroke="#64748b" stroke-width="2"/>
+  <path d="M204 96 L210 104 L216 96" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text x="228" y="99" font-family="JetBrains Mono, monospace" font-size="9" fill="#94a3b8">HTTP</text>
+
+  <rect x="40" y="104" width="340" height="56" rx="10" fill="url(#g2)"/>
+  <text x="210" y="130" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="15" font-weight="700" fill="#422006">Backend</text>
+  <text x="210" y="148" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="11" fill="#713f12">Node · Python · PHP (the server)</text>
+
+  <path d="M210 160 L210 180" stroke="#64748b" stroke-width="2"/>
+  <path d="M204 174 L210 182 L216 174" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text x="228" y="177" font-family="JetBrains Mono, monospace" font-size="9" fill="#94a3b8">SQL</text>
+
+  <rect x="40" y="182" width="340" height="56" rx="10" fill="url(#g3)"/>
+  <text x="210" y="208" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="15" font-weight="700" fill="#022c22">Database</text>
+  <text x="210" y="226" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="11" fill="#064e3b">MySQL · PostgreSQL · MongoDB</text>
+</svg>

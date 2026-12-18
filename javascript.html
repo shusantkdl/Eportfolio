@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JavaScript variables, data types,
+    operators, conditionals, functions, loops, arrays, objects, DOM
+    manipulation and events, with a counter, calculator and to-do list.">
+  <meta name="author" content="Shusant Kandel">
+  <title>JavaScript | Shusant Kandel</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__fill"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="full-stack.html">Full Stack</a></li>
+            <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html" aria-current="page">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="shell">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;&rsaquo;&nbsp; Section 5
+        </nav>
+        <p class="eyebrow">Section 05</p>
+        <h1 style="font-size: var(--step-3);">JavaScript</h1>
+        <p class="lead">
+          The language that makes a page react. Everything interactive in this
+          portfolio &mdash; including the theme switch in the navigation above
+          &mdash; is JavaScript.
+        </p>
+      </div>
+    </header>
+
+    
+    <section class="section-block" id="what" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h2 id="what-title">What JavaScript is</h2>
+
+            <p class="measure">
+              <strong>JavaScript</strong> is a full programming language that
+              runs inside the browser. Where HTML provides structure and CSS
+              provides presentation, JavaScript provides
+              <strong>behaviour</strong>: it can make decisions, repeat work,
+              store values, respond to what the user does, and change the page
+              after it has loaded.
+            </p>
+
+            <p class="measure">
+              That last ability is the significant one. Before JavaScript, any
+              change to a page meant asking the server for a new one. With it,
+              a page can update in place &mdash; which is the difference
+              between a document and an application.
+            </p>
+
+            <p class="measure">
+              Since Node.js appeared in 2009, the same language also runs on
+              servers, which is why a developer can now work across the full
+              stack in one language. The modern standard is often called
+              <strong>ES6</strong> (2015) or later, which added
+              <code>let</code> and <code>const</code>, arrow functions,
+              template literals and classes. Despite the name, JavaScript has
+              no relationship to Java; the resemblance was a marketing decision
+              in 1995.
+            </p>
+
+            <div class="callout callout--warn">
+              <h4>A note on the demos below</h4>
+              <p>
+                Every demonstration on this page is working code, not a
+                recording. The source is in <code>js/demos.js</code> and the
+                relevant extract is shown beside each one. They can all be
+                inspected with the browser's developer tools.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">Where to write it</h3>
+              <div class="code-wrap mb-2">
+                <div class="code-head">
+                  <span class="code-file">placement.html</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="html">&lt;!-- External file. Preferred: cacheable,
+     reusable, keeps the HTML readable. --&gt;
+&lt;script src="js/script.js"&gt;&lt;/script&gt;
+
+&lt;!-- Internal, inside the page --&gt;
+&lt;script&gt;
+  console.log("Hello");
+&lt;/script&gt;
+
+&lt;!-- Inline on an element.
+     Avoid: it mixes behaviour into the
+     markup and cannot be reused. --&gt;
+&lt;button onclick="doThing()"&gt;No&lt;/button&gt;</code></pre>
+              </div>
+              <p style="font-size: var(--step--1); color: var(--text-muted); margin-bottom:0;">
+                Scripts go at the end of <code>&lt;body&gt;</code> so the HTML
+                is parsed first, which means the elements the script needs
+                already exist, and the user sees content sooner.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-console" aria-labelledby="vars-title">
+      <div class="shell">
+        <h2 id="vars-title">Variables, data types and operators</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Variables</h3>
+            <p class="measure">
+              A variable is a named container for a value. There are three
+              ways to declare one, and the choice matters.
+            </p>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">variables.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// const — cannot be reassigned. Use this by default.
+const siteName = "portfolio";
+
+let score = 0;
+score = score + 10;
+
+var legacy = "function-scoped, and hoisted";
+
+
+const marks = [70, 65];
+marks.push(80);
+
+if (true) {
+  let inside = "only visible in here";
+}</code></pre>
+            </div>
+
+            <h3 style="font-size: var(--step-1);" class="mt-4">Data types</h3>
+            <table class="term-table">
+              <caption>The types a value can have, and how to recognise one.</caption>
+              <thead>
+                <tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Note</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">String</th><td><code>"portfolio"</code></td><td>Text, in single, double or back quotes</td></tr>
+                <tr><th scope="row">Number</th><td><code>42</code>, <code>3.14</code></td><td>One type for integers and decimals</td></tr>
+                <tr><th scope="row">Boolean</th><td><code>true</code>, <code>false</code></td><td>The result of every comparison</td></tr>
+                <tr><th scope="row">Undefined</th><td><code>let x;</code></td><td>Declared, but no value assigned yet</td></tr>
+                <tr><th scope="row">Null</th><td><code>null</code></td><td>Deliberately empty &mdash; "no value on purpose"</td></tr>
+                <tr><th scope="row">Array</th><td><code>[1, 2, 3]</code></td><td>An ordered list; technically an object</td></tr>
+                <tr><th scope="row">Object</th><td><code>{ page: "html" }</code></td><td>Named key/value pairs</td></tr>
+                <tr><th scope="row">Function</th><td><code>function () {}</code></td><td>Also a value; can be passed around</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size: var(--step--1); color: var(--text-muted);">
+              JavaScript is <strong>dynamically typed</strong>: a variable's
+              type is decided by whatever is in it, and can change. That is
+              convenient but means type mistakes surface at runtime rather than
+              before, which is the problem TypeScript exists to solve.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Operators</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">operators.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// Arithmetic
+10 + 3
+10 - 3
+10 * 3
+10 / 3
+10 % 3
+10 ** 3
+
+let n = 5;
+n += 3;
+n++;
+
+5 === 5
+5 === "5"
+5 == "5"
+5 !== 3
+5 > 3
+5 <= 5
+
+
+true && false
+true || false
+!true
+
+const a = "Full", b = "Stack";
+a + " " + b
+`${a} ${b} Development`
+
+const name = null;
+name ?? "Anonymous"
+const user = { profile: null };
+user.profile?.email</code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="logic" aria-labelledby="logic-title">
+      <div class="shell">
+        <h2 id="logic-title">Conditionals, functions and loops</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h3 style="font-size: var(--step-1);">Conditionals</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">conditionals.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">const mark = 72;
+
+if (mark >= 70) {
+  grade = "Distinction";
+} else if (mark >= 60) {
+  grade = "Merit";
+} else if (mark >= 40) {
+  grade = "Pass";
+} else {
+  grade = "Fail";
+}
+
+switch (grade) {
+  case "Distinction":
+    message = "Excellent work";
+    break;
+  case "Merit":
+    message = "Strong result";
+    break;
+  default:
+    message = "See feedback";
+}
+
+const status = mark >= 40 ? "Passed" : "Failed";
+
+if (name) {  }</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 style="font-size: var(--step-1);">Functions</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">functions.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// Declaration. Hoisted, so it can be called
+function calculateGrade(mark) {
+  if (mark >= 70) return "Distinction";
+  if (mark >= 60) return "Merit";
+  return mark >= 40 ? "Pass" : "Fail";
+}
+
+calculateGrade(72);
+
+function greet(name = "student") {
+  return `Hello, ${name}.`;
+}
+greet();
+greet("Sam");
+
+const double = (n) => n * 2;
+
+[1, 2, 3].map(double);</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 style="font-size: var(--step-1);">Loops</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">loops.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">const topics = ["HTML", "CSS", "JS"];
+
+for (let i = 0; i < topics.length; i++) {
+  console.log(i, topics[i]);
+}
+
+for (const topic of topics) {
+  console.log(topic);
+}
+
+const page = { name: "html", demos: 3 };
+for (const key in page) {
+  console.log(key, page[key]);
+}
+
+let countdown = 3;
+while (countdown > 0) {
+  console.log(countdown);
+  countdown--;
+}
+
+do { console.log("runs once"); }
+while (false);
+
+for (const t of topics) {
+  if (t === "CSS") continue;
+  if (t === "JS") break;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-counter" aria-labelledby="counter-title">
+      <div class="shell">
+        <p class="eyebrow">Working example</p>
+        <h2 id="counter-title">Interactive counter</h2>
+        <p class="lead mb-4">
+          The smallest complete demonstration of the pattern every interactive
+          application follows: hold some state, react to an event, update the
+          state, redraw the display.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Counter
+                </h3>
+                <span class="demo-tag">Demo 5.1</span>
+              </div>
+              <div class="demo-body">
+                
+                <div class="counter-value" id="counterValue"
+                     aria-live="polite" role="status">0</div>
+
+                <div class="control-row justify-content-center">
+                  <button class="demo-btn" id="counterDown" type="button"
+                          aria-label="Decrease by one">&minus;&nbsp;1</button>
+                  <button class="demo-btn demo-btn--primary" id="counterUp" type="button"
+                          aria-label="Increase by one">+&nbsp;1</button>
+                  <button class="demo-btn" id="counterFive" type="button"
+                          aria-label="Increase by five">+&nbsp;5</button>
+                  <button class="demo-btn demo-btn--danger" id="counterReset" type="button">Reset</button>
+                </div>
+
+                <p style="text-align:center; font-size: var(--step--1); color: var(--text-muted); margin-bottom:0;">
+                  Step size:
+                  <strong id="counterStepLabel">1</strong> &middot;
+                  Clicks so far: <strong id="counterClicks">0</strong>
+                </p>
+              </div>
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> The number on screen
+                  is never read back from the page to work out the next value.
+                  A variable holds the truth, the buttons change that variable,
+                  and a single <code>render()</code> function writes it to the
+                  display. Keeping state and display separate like this is the
+                  idea every frontend framework is built around, and doing it
+                  by hand first makes those frameworks much easier to
+                  understand.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">js/demos.js &mdash; the counter, in full</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">function initCounter() {
+  var display = document.getElementById("counterValue");
+  if (!display) return;
+
+  var clicksEl = document.getElementById("counterClicks");
+
+  var count = 0;
+  var clicks = 0;
+
+  function render() {
+    display.textContent = count;
+    clicksEl.textContent = clicks;
+
+    display.classList.toggle("is-negative", count < 0);
+
+    display.classList.add("bump");
+    setTimeout(function () {
+      display.classList.remove("bump");
+    }, 150);
+  }
+
+  function change(amount) {
+    count += amount;
+    clicks++;
+    render();
+  }
+
+  document.getElementById("counterUp")
+    .addEventListener("click", function () { change(1); });
+
+  document.getElementById("counterDown")
+    .addEventListener("click", function () { change(-1); });
+
+  document.getElementById("counterFive")
+    .addEventListener("click", function () { change(5); });
+
+  document.getElementById("counterReset")
+    .addEventListener("click", function () {
+      count = 0;
+      clicks = 0;
+      render();
+    });
+
+  render();
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-calculator" aria-labelledby="calc-title">
+      <div class="shell">
+        <h2 id="calc-title">Calculator</h2>
+        <p class="measure">
+          A step up from the counter: more state to manage, and real decisions
+          to make about what each key press should do depending on what
+          happened before it.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Calculator
+                </h3>
+                <span class="demo-tag">Demo 5.2</span>
+              </div>
+              <div class="demo-body">
+                <div class="calc">
+                  <div class="calc__screen">
+                    <div class="calc__history" id="calcHistory"></div>
+                    <div class="calc__display" id="calcDisplay"
+                         aria-live="polite" role="status">0</div>
+                  </div>
+                  <div class="calc__keys">
+                    <button type="button" data-action="clear">AC</button>
+                    <button type="button" data-action="sign" aria-label="Change sign">+/&minus;</button>
+                    <button type="button" data-action="percent" aria-label="Percent">%</button>
+                    <button type="button" data-op="/" aria-label="Divide">&divide;</button>
+
+                    <button type="button" data-num="7">7</button>
+                    <button type="button" data-num="8">8</button>
+                    <button type="button" data-num="9">9</button>
+                    <button type="button" data-op="*" aria-label="Multiply">&times;</button>
+
+                    <button type="button" data-num="4">4</button>
+                    <button type="button" data-num="5">5</button>
+                    <button type="button" data-num="6">6</button>
+                    <button type="button" data-op="-" aria-label="Subtract">&minus;</button>
+
+                    <button type="button" data-num="1">1</button>
+                    <button type="button" data-num="2">2</button>
+                    <button type="button" data-num="3">3</button>
+                    <button type="button" data-op="+" aria-label="Add">+</button>
+
+                    <button type="button" data-num="0" class="key-zero">0</button>
+                    <button type="button" data-action="decimal">.</button>
+                    <button type="button" data-action="equals" aria-label="Equals">=</button>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> Try
+                  <code>7&nbsp;&divide;&nbsp;0&nbsp;=</code> and the display
+                  reads "Cannot divide by zero" rather than Infinity, because
+                  that case is checked before the division runs. Try pressing
+                  <code>.</code> twice and only one decimal point appears. Those
+                  guards are the difference between code that works on the
+                  happy path and code that handles what users actually do.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">js/demos.js &mdash; the calculator logic</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// STATE: everything the calculator needs to remember
+var current = "0";
+var previous = null;
+var operator = null;
+var justEvaluated = false;
+
+
+function compute(a, b, op) {
+  switch (op) {
+    case "+": return a + b;
+    case "-": return a - b;
+    case "*": return a * b;
+    case "/":
+      if (b === 0) return "Cannot divide by zero";
+      return a / b;
+    default: return b;
+  }
+}
+
+function pressNumber(digit) {
+  if (justEvaluated) {
+    current = digit;
+    justEvaluated = false;
+  } else if (current === "0") {
+    current = digit;
+  } else {
+    current = current + digit;
+  }
+  render();
+}
+
+function pressDecimal() {
+  if (current.indexOf(".") === -1) {
+    current = current + ".";
+    render();
+  }
+}
+
+function pressOperator(op) {
+  if (operator !== null && !justEvaluated) {
+    pressEquals();
+  }
+  previous = parseFloat(current);
+  operator = op;
+  justEvaluated = false;
+  render();
+}
+
+function pressEquals() {
+  if (operator === null || previous === null) return;
+
+  var result = compute(previous, parseFloat(current), operator);
+
+  if (typeof result === "string") {
+    current = result;
+  } else {
+    current = String(Math.round(result * 1e10) / 1e10);
+  }
+
+  previous = null;
+  operator = null;
+  justEvaluated = true;
+  render();
+}</code></pre>
+            </div>
+
+            <div class="callout">
+              <h4>Event delegation</h4>
+              <p>
+                Rather than attaching a listener to each of the nineteen keys,
+                one listener sits on the keypad and reads the
+                <code>data-num</code>, <code>data-op</code> or
+                <code>data-action</code> attribute of whatever was clicked.
+                Events <em>bubble</em> upwards from the element they happened
+                on, so a parent can handle all of its children's clicks. One
+                listener instead of nineteen is less code and keeps working if
+                keys are added later.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-todo" aria-labelledby="todo-title">
+      <div class="shell">
+        <h2 id="todo-title">Arrays, objects and the to-do list</h2>
+
+        <p class="measure">
+          The to-do list is where arrays and objects become genuinely useful.
+          Each task is an <strong>object</strong> with named properties, and
+          all the tasks live in an <strong>array</strong>. Every feature
+          &mdash; adding, ticking off, deleting, counting &mdash; is an array
+          method applied to that one list.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">arrays-objects.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// An OBJECT holds named properties
+const task = {
+  id: 1,
+  text: "Ship the portfolio site",
+  done: false
+};
+
+task.text;
+task["text"];
+task.done = true;
+
+const tasks = [task, { id: 2, text: "Revise", done: false }];
+
+tasks.length;
+tasks[0];
+
+tasks.push(newTask);
+tasks.pop();
+tasks.unshift(newTask);
+tasks.splice(1, 1);
+
+
+tasks.filter(t => !t.done);
+tasks.map(t => t.text);
+tasks.find(t => t.id === 2);
+tasks.findIndex(t => t.id === 2);
+tasks.some(t => t.done);
+tasks.every(t => t.done);
+tasks.reduce((sum, t) => sum + 1, 0);
+tasks.sort((a, b) => a.text.localeCompare(b.text));
+
+const pending = tasks
+  .filter(t => !t.done)
+  .map(t => t.text)
+  .sort();</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  To-do list
+                </h3>
+                <span class="demo-tag">Demo 5.3</span>
+              </div>
+              <div class="demo-body">
+                <form class="todo-form" id="todoForm">
+                  <label class="visually-hidden" for="todoInput">New task</label>
+                  <input class="demo-input" type="text" id="todoInput"
+                         placeholder="What needs doing?" maxlength="80"
+                         autocomplete="off">
+                  <button class="demo-btn demo-btn--primary" type="submit">Add</button>
+                </form>
+
+                <p class="field-error" id="todoError" role="alert"></p>
+
+                <div class="control-row">
+                  <button class="demo-btn" data-filter="all" type="button">All</button>
+                  <button class="demo-btn" data-filter="active" type="button">Active</button>
+                  <button class="demo-btn" data-filter="done" type="button">Completed</button>
+                  <button class="demo-btn demo-btn--danger" id="todoClearDone" type="button">
+                    Clear completed
+                  </button>
+                </div>
+
+                <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+
+                <div class="todo-stats">
+                  <span id="todoCount">0 tasks</span>
+                  <span id="todoRemaining">0 remaining</span>
+                </div>
+              </div>
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> Add a few tasks, tick
+                  some off, and try the filters. The filter buttons do not hide
+                  anything with CSS &mdash; they call
+                  <code>filter()</code> on the array and redraw the list from
+                  the result, which is why the counts stay correct. Try adding
+                  an empty task, or the same task twice, to see the validation.
+                  Reload the page and everything disappears, because there is no
+                  database: exactly the limitation the Full Stack section describes.
+                </p>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">js/demos.js &mdash; the render function</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// One function redraws the whole list from the array.
+
+function render() {
+  var visible = tasks.filter(function (task) {
+    if (filter === "active") return !task.done;
+    if (filter === "done")   return task.done;
+    return true;
+  });
+
+  list.innerHTML = "";
+
+  if (visible.length === 0) {
+    var empty = document.createElement("li");
+    empty.className = "todo-empty";
+    empty.textContent = tasks.length === 0
+      ? "No tasks yet. Add one above."
+      : "Nothing matches this filter.";
+    list.appendChild(empty);
+  } else {
+    visible.forEach(function (task) {
+      list.appendChild(buildRow(task));
+    });
+  }
+
+  var remaining = tasks.filter(function (t) {
+    return !t.done;
+  }).length;
+
+  countEl.textContent = tasks.length +
+    (tasks.length === 1 ? " task" : " tasks");
+  remainingEl.textContent = remaining + " remaining";
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-dom" aria-labelledby="dom-title">
+      <div class="shell">
+        <h2 id="dom-title">DOM manipulation and events</h2>
+
+        <p class="measure">
+          The <strong>DOM</strong> is the browser's live representation of the
+          page as a tree of objects. JavaScript can read it, change it, add to
+          it and remove from it, and the screen updates immediately. Everything
+          interactive in this portfolio is DOM manipulation triggered by an
+          event.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-8">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">dom.js</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// ---- FINDING ELEMENTS ----
+document.getElementById("todoList");
+document.querySelector(".card");
+document.querySelectorAll(".card");
+element.closest(".demo-box");
+
+el.textContent = "Plain text";
+el.innerHTML = "&lt;strong&gt;Markup&lt;/strong&gt;";
+
+
+el.setAttribute("aria-expanded", "true");
+el.getAttribute("data-tier");
+el.dataset.tier;
+
+el.classList.add("is-active");
+el.classList.remove("is-active");
+el.classList.toggle("is-active");
+el.classList.toggle("is-active", true);
+el.classList.contains("is-active");
+
+el.style.paddingLeft = "20px";
+
+const li = document.createElement("li");
+li.textContent = "A new item";
+list.appendChild(li);
+li.remove();
+
+btn.addEventListener("click", function (event) {
+  event.preventDefault();
+  console.log(event.target);
+});</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-validation" aria-labelledby="valid-title">
+      <div class="shell">
+        <h2 id="valid-title">Form validation</h2>
+
+        <p class="measure">
+          The HTML section showed the browser's built-in validation and the
+          Bootstrap section showed Bootstrap's display of it. This is the third
+          approach: validation written in JavaScript, which is what you need
+          when the rules are specific to your application or the messages have
+          to be more helpful than "please fill in this field".
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-8">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">js/demos.js &mdash; the validation rules</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="js">// Each rule is a function returning an error message, or
+
+var RULES = {
+  vName: function (value) {
+    if (value.trim() === "")     return "Please enter your name.";
+    if (value.trim().length < 2) return "That looks too short.";
+    return "";
+  },
+
+  vEmail: function (value) {
+    if (value.trim() === "") return "Please enter your email.";
+    var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!pattern.test(value.trim())) {
+      return "That does not look like an email address.";
+    }
+    return "";
+  },
+
+  vCode: function (value) {
+    if (value.trim() === "") return "";
+    if (!/^[A-Z]{3}[0-9]{3}$/.test(value.trim())) {
+      return "Use three capitals then three digits, e.g. WEB204.";
+    }
+    return "";
+  },
+
+  vPassword: function (value) {
+    if (value === "")                return "Please choose a password.";
+    if (value.length &lt; 8)            return "Use at least 8 characters.";
+    if (!/[A-Z]/.test(value))        return "Add a capital letter.";
+    if (!/[0-9]/.test(value))        return "Add a number.";
+    return "";
+  },
+
+  vConfirm: function (value) {
+    var pw = document.getElementById("vPassword").value;
+    if (value === "")   return "Please confirm your password.";
+    if (value !== pw)   return "The passwords do not match.";
+    return "";
+  }
+};
+
+
+function validateField(id) {
+  var input = document.getElementById(id);
+  var errorEl = document.getElementById(id + "Error");
+  var message = RULES[id](input.value);
+
+  errorEl.textContent = message;
+  input.classList.toggle("invalid", message !== "");
+  input.classList.toggle("valid",
+    message === "" &amp;&amp; input.value.trim() !== "");
+
+  input.setAttribute("aria-invalid", message !== "" ? "true" : "false");
+
+  return message === "";
+}</code></pre>
+            </div>
+
+            <div class="callout callout--warn">
+              <h4>Frontend validation is not security</h4>
+              <p>
+                Everything above runs on the user's own machine, so it can be
+                switched off with the developer tools in about five seconds.
+                Its purpose is to give fast, helpful feedback to someone
+                filling in a form honestly. The backend must apply every one of
+                these rules again, because that is the copy an attacker cannot
+                reach &mdash; which is why the example in Section&nbsp;1
+                validates on both sides.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="index.html">Back to contents</a>
+          <a class="btn btn-ghost" href="bootstrap.html">Previous section</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and
+            built from scratch with HTML5, CSS3, Bootstrap 5 and vanilla
+            JavaScript.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#what">What JavaScript is</a></li>
+            <li><a href="#demo-console">Variables and types</a></li>
+            <li><a href="#logic">Conditionals, functions, loops</a></li>
+            <li><a href="#demo-counter">Counter</a></li>
+            <li><a href="#demo-calculator">Calculator</a></li>
+            <li><a href="#demo-todo">To-do list</a></li>
+            <li><a href="#demo-dom">DOM manipulation</a></li>
+            <li><a href="#demo-validation">Form validation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>

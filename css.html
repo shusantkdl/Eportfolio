@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS selectors, the cascade, colour,
+    typography, the box model, Flexbox, Grid, responsive design and
+    transitions, with live demos.">
+  <meta name="author" content="Shusant Kandel">
+  <title>CSS | Shusant Kandel</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__fill"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="shell d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Shusant Kandel <span class="d-none d-sm-inline">Portfolio</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="navbar-toggler order-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="theme-toggle order-1 order-lg-3 ms-lg-3"
+                data-theme-toggle type="button"
+                aria-label="Switch colour theme">☾</button>
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="full-stack.html">Full Stack</a></li>
+            <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="css.html" aria-current="page">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="shell">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;&rsaquo;&nbsp; Section 3
+        </nav>
+        <p class="eyebrow">Section 03</p>
+        <h1 style="font-size: var(--step-3);">CSS</h1>
+        <p class="lead">
+          Everything about how a page looks and how it rearranges itself to
+          fit the screen it is being read on.
+        </p>
+      </div>
+    </header>
+
+    
+    <section class="section-block" id="what" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h2 id="what-title">What CSS is</h2>
+
+            <p class="measure">
+              <strong>CSS</strong> stands for Cascading Style Sheets. It is the
+              language that decides how HTML is presented: colour, spacing,
+              typography, layout, and how all of that changes on a narrow
+              screen. HTML says a piece of text is a heading; CSS decides that
+              headings are 32&nbsp;pixels, dark navy and have space beneath
+              them.
+            </p>
+
+            <p class="measure">
+              The reason for keeping the two apart is practical. When styling
+              lives in a separate file, the colour of every heading on a
+              hundred-page site is one line, in one place. When it is written
+              into each page, it is a hundred edits. That is also why this
+              portfolio has a single <code>style.css</code> shared by all six
+              pages.
+            </p>
+
+            <h4 class="mt-4">The anatomy of a rule</h4>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">rule-anatomy.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">selector {
+  property: value;
+}
+
+
+.card-panel {
+  background: var(--surface);   
+  border-radius: 14px;          
+  padding: 1.5rem;
+}
+</code></pre>
+            </div>
+
+            <h4>The "cascading" part</h4>
+            <p class="measure">
+              When several rules target the same element, CSS resolves the
+              conflict in a defined order: first by
+              <strong>importance</strong> (an <code>!important</code> flag
+              wins), then by <strong>specificity</strong> (how precisely the
+              selector targets the element), and finally by
+              <strong>source order</strong> &mdash; whichever rule was written
+              last. Understanding that order is what turns "why won't this
+              style apply" from a mystery into a two-second diagnosis.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <h3 style="font-size: var(--step-1);">Units worth knowing</h3>
+              <table class="term-table mb-0">
+                <thead>
+                  <tr><th scope="col">Unit</th><th scope="col">Relative to</th><th scope="col">Good for</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>px</code></th><td>Nothing &mdash; absolute</td><td>Borders, fine detail</td></tr>
+                  <tr><th scope="row"><code>rem</code></th><td>The root font size</td><td>Type and spacing; scales with user settings</td></tr>
+                  <tr><th scope="row"><code>em</code></th><td>The element's own font size</td><td>Padding that should grow with the text</td></tr>
+                  <tr><th scope="row"><code>%</code></th><td>The parent element</td><td>Fluid widths</td></tr>
+                  <tr><th scope="row"><code>vw</code> / <code>vh</code></th><td>The viewport</td><td>Full-screen sections</td></tr>
+                  <tr><th scope="row"><code>fr</code></th><td>Free space in a grid</td><td>Grid columns</td></tr>
+                  <tr><th scope="row"><code>ch</code></th><td>Width of the "0" character</td><td>Limiting line length for readability</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout--warn mt-3">
+              <h4>Why <code>rem</code> rather than <code>px</code> for text</h4>
+              <p>
+                A user who has increased their browser's default font size
+                because they find small text hard to read gets no benefit from
+                a site measured entirely in pixels &mdash; it ignores the
+                setting. Sizes in <code>rem</code> scale with it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="methods" aria-labelledby="methods-title">
+      <div class="shell">
+        <h2 id="methods-title">Inline, internal and external CSS</h2>
+
+        <p class="measure">
+          There are three places CSS can live. Two of them are at work on this
+          page: the external stylesheet that styles everything you are looking
+          at, and the inline styles the sliders below write at runtime.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-4">
+            <div class="card-panel h-100">
+              <span class="topic-number">METHOD 1</span>
+              <h4 class="mt-2">External</h4>
+              <div class="code-wrap">
+                <div class="code-head">
+                  <span class="code-file">in &lt;head&gt;</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="html">&lt;link rel="stylesheet"
+      href="css/style.css"&gt;</code></pre>
+              </div>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                A separate <code>.css</code> file linked from every page. The
+                browser downloads it once and caches it, so the second page a
+                visitor opens loads faster.
+              </p>
+              <p style="font-size: var(--step--1); margin-bottom:0;">
+                <strong>Use this by default.</strong> It is how
+                <code>css/style.css</code> is attached to all six pages here.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card-panel h-100">
+              <span class="topic-number">METHOD 2</span>
+              <h4 class="mt-2">Internal</h4>
+              <div class="code-wrap">
+                <div class="code-head">
+                  <span class="code-file">in &lt;head&gt;</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="html">&lt;style&gt;
+  #selectorDemo p {
+    color: #52607a;
+  }
+&lt;/style&gt;</code></pre>
+              </div>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                A <code>&lt;style&gt;</code> block inside the page. It applies
+                only to that page and cannot be cached separately.
+              </p>
+              <p style="font-size: var(--step--1); margin-bottom:0;">
+                <strong>Use it sparingly.</strong> It is worth reaching for
+                when one page needs a rule no other page wants, and nowhere
+                else.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card-panel h-100">
+              <span class="topic-number">METHOD 3</span>
+              <h4 class="mt-2">Inline</h4>
+              <div class="code-wrap">
+                <div class="code-head">
+                  <span class="code-file">on the element</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+<pre><code data-lang="html">&lt;p style="color: #f59e0b;"&gt;
+  One paragraph only
+&lt;/p&gt;</code></pre>
+              </div>
+              <p style="font-size: var(--step--1); color: var(--text-muted);">
+                A <code>style</code> attribute on a single element. It beats
+                almost everything else in the cascade, which is exactly why it
+                causes trouble.
+              </p>
+              <p style="font-size: var(--step--1); margin-bottom:0;">
+                <strong>Avoid in general.</strong> It cannot be reused, cannot
+                be cached, and is hard to override. Its honest use is for
+                values JavaScript calculates at runtime &mdash; which is how
+                the sliders below work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-selectors" aria-labelledby="sel-title">
+      <div class="shell">
+        <h2 id="sel-title">Selectors and specificity</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="measure">
+              A selector is the pattern that decides which elements a rule
+              applies to. There are many, and combining them is where CSS gets
+              its power &mdash; and its confusion, because two selectors
+              matching the same element need a tie-breaker.
+            </p>
+
+            <table class="term-table">
+              <caption>The selectors used most often, with examples.</caption>
+              <thead>
+                <tr><th scope="col">Selector</th><th scope="col">Matches</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>p</code></th><td>Every paragraph (element/type selector)</td></tr>
+                <tr><th scope="row"><code>.card</code></th><td>Anything with <code>class="card"</code></td></tr>
+                <tr><th scope="row"><code>#main</code></th><td>The one element with <code>id="main"</code></td></tr>
+                <tr><th scope="row"><code>[type="email"]</code></th><td>Elements with that attribute value</td></tr>
+                <tr><th scope="row"><code>.card p</code></th><td>Paragraphs anywhere inside a card (descendant)</td></tr>
+                <tr><th scope="row"><code>.card &gt; p</code></th><td>Paragraphs that are direct children of a card</td></tr>
+                <tr><th scope="row"><code>a:hover</code></th><td>A link while the pointer is over it (pseudo-class)</td></tr>
+                <tr><th scope="row"><code>li:nth-child(2)</code></th><td>The second list item</td></tr>
+                <tr><th scope="row"><code>p::first-line</code></th><td>The first line of a paragraph (pseudo-element)</td></tr>
+                <tr><th scope="row"><code>h1, h2, h3</code></th><td>All three, sharing one rule</td></tr>
+                <tr><th scope="row"><code>*</code></th><td>Every element (use sparingly)</td></tr>
+              </tbody>
+            </table>
+
+            <h4 class="mt-4">How specificity is counted</h4>
+            <p class="measure" style="font-size: var(--step--1); color: var(--text-muted);">
+              Specificity is scored as three numbers: IDs, then classes
+              (including attribute selectors and pseudo-classes), then
+              elements. A selector with one ID beats any number of classes,
+              and a selector with one class beats any number of element names.
+              If two selectors score identically, the one written later wins.
+            </p>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">specificity.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">p                      { }  
+.spec-class            { }  
+.spec-box .spec-deep   { }  
+#spec-id               { }  
+
+</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="colour" aria-labelledby="colour-title">
+      <div class="shell">
+        <h2 id="colour-title">Colour and typography</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Colour</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">colour.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">.swatch {
+  color: #4f46e5;                    
+  color: rgb(79, 70, 229);           
+  color: rgba(79, 70, 229, 0.5);     
+  color: hsl(243, 75%, 59%);         
+}
+
+
+:root {
+  --brand-500: #4f46e5;
+  --surface: #ffffff;
+}
+.card { background: var(--surface); color: var(--brand-500); }
+
+
+.hero {
+  background: linear-gradient(120deg, #4f46e5, #f59e0b);
+}</code></pre>
+            </div>
+
+            
+          </div>
+
+          <div class="col-lg-6">
+            <h3 style="font-size: var(--step-1);">Typography</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">typography.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">body {
+  
+  font-family: "Inter", -apple-system, "Segoe UI",
+               Roboto, Arial, sans-serif;
+
+  font-size: 1rem;        
+  line-height: 1.7;       
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  
+  font-size: clamp(2.3rem, 1.8rem + 2.5vw, 3.75rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p { max-width: 70ch; }   </code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-boxmodel" aria-labelledby="box-title">
+      <div class="shell">
+        <p class="eyebrow">Working example</p>
+        <h2 id="box-title">The box model, margin and padding</h2>
+
+        <p class="measure">
+          Every element on a page is a rectangular box made of four layers.
+          Confusing the layers &mdash; particularly padding and margin &mdash;
+          is behind a large share of layout problems, so this demo lets you
+          change each one and watch what happens.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <ul class="key-list">
+              <li><strong>Content</strong> &mdash; the text or image itself.</li>
+              <li><strong>Padding</strong> &mdash; space <em>inside</em> the
+                  border. It takes the element's background colour.</li>
+              <li><strong>Border</strong> &mdash; the line around the padding.</li>
+              <li><strong>Margin</strong> &mdash; space <em>outside</em> the
+                  border, pushing other elements away. Always transparent.</li>
+            </ul>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">box-model.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">.box {
+  padding: 1rem;              
+  padding: 1rem 2rem;         
+  padding: 1rem 2rem 0.5rem 2rem;  
+  padding-left: 2rem;         
+
+  margin: 0 auto;             
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+            </div>
+
+            <div class="callout callout--warn">
+              <h4>Margin collapse</h4>
+              <p>
+                When two vertical margins meet, they do not add up &mdash; the
+                larger of the two is used and the smaller is discarded. A
+                32&nbsp;px bottom margin above a 16&nbsp;px top margin produces
+                32&nbsp;px of space, not 48. This catches almost everyone once.
+                It does not happen with Flexbox or Grid gaps, which is one
+                reason <code>gap</code> is now preferred for spacing items.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Box model visualiser
+                </h3>
+                <span class="demo-tag">Demo 3.1</span>
+              </div>
+
+              <div class="demo-body">
+                <div class="row g-3">
+                  <div class="col-sm-5">
+                    <div class="slider-group">
+                      <label for="bmMargin">margin <output id="bmMarginOut">24px</output></label>
+                      <input type="range" id="bmMargin" min="0" max="60" value="24" step="2">
+                    </div>
+                    <div class="slider-group">
+                      <label for="bmBorder">border <output id="bmBorderOut">6px</output></label>
+                      <input type="range" id="bmBorder" min="0" max="24" value="6" step="1">
+                    </div>
+                    <div class="slider-group">
+                      <label for="bmPadding">padding <output id="bmPaddingOut">20px</output></label>
+                      <input type="range" id="bmPadding" min="0" max="60" value="20" step="2">
+                    </div>
+
+                    <div class="bm-legend">
+                      <span><i style="background:color-mix(in srgb,var(--accent-500) 50%,transparent);"></i> margin</span>
+                      <span><i style="background:color-mix(in srgb,var(--text-faint) 55%,transparent);"></i> border</span>
+                      <span><i style="background:color-mix(in srgb,var(--ok) 50%,transparent);"></i> padding</span>
+                      <span><i style="background:var(--brand);"></i> content</span>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-7">
+                    <div class="boxmodel">
+                      <div class="bm-margin" id="bmMarginBox">
+                        <div class="bm-border" id="bmBorderBox">
+                          <div class="bm-padding" id="bmPaddingBox">
+                            <div class="bm-content" id="bmContentBox">content</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="code-wrap mt-3 mb-0">
+                      <div class="code-head">
+                        <span class="code-file">generated CSS</span>
+                        <button class="copy-btn" type="button">Copy</button>
+                      </div>
+<pre><code id="bmCode">.box { }</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> Watch the total size
+                  readout as you drag the sliders. Increasing
+                  <em>padding</em> grows the box from the inside while the
+                  content stays the same size. Increasing <em>margin</em>
+                  does not change the box at all &mdash; it only pushes
+                  everything else further away. That distinction is the whole
+                  point of the box model, and seeing both move independently
+                  makes it concrete in a way a static diagram cannot.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="demo-flexbox" aria-labelledby="flex-title">
+      <div class="shell">
+        <h2 id="flex-title">Flexbox</h2>
+
+        <p class="measure">
+          Flexbox lays elements out along a single line, either a row or a
+          column, and distributes the space between them. It is the right tool
+          for one-dimensional problems: a navigation bar, a row of buttons,
+          centring something, or a card whose footer should stick to the
+          bottom however tall the card grows.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Flexbox playground
+                </h3>
+                <span class="demo-tag">Demo 3.2</span>
+              </div>
+
+              <div class="demo-body">
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="d-block" style="font-size:var(--step--1); font-weight:650;" for="flexDirection">flex-direction</label>
+                    <select class="demo-select" id="flexDirection">
+                      <option value="row">row</option>
+                      <option value="row-reverse">row-reverse</option>
+                      <option value="column">column</option>
+                      <option value="column-reverse">column-reverse</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="d-block" style="font-size:var(--step--1); font-weight:650;" for="flexJustify">justify-content</label>
+                    <select class="demo-select" id="flexJustify">
+                      <option value="flex-start">flex-start</option>
+                      <option value="center">center</option>
+                      <option value="flex-end">flex-end</option>
+                      <option value="space-between">space-between</option>
+                      <option value="space-around">space-around</option>
+                      <option value="space-evenly">space-evenly</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="d-block" style="font-size:var(--step--1); font-weight:650;" for="flexAlign">align-items</label>
+                    <select class="demo-select" id="flexAlign">
+                      <option value="stretch">stretch</option>
+                      <option value="flex-start">flex-start</option>
+                      <option value="center">center</option>
+                      <option value="flex-end">flex-end</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="d-block" style="font-size:var(--step--1); font-weight:650;" for="flexWrap">flex-wrap</label>
+                    <select class="demo-select" id="flexWrap">
+                      <option value="nowrap">nowrap</option>
+                      <option value="wrap">wrap</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex-stage" id="flexStage">
+                  <div class="flex-item">1</div>
+                  <div class="flex-item">2</div>
+                  <div class="flex-item">3</div>
+                  <div class="flex-item">4</div>
+                </div>
+
+                <div class="code-wrap mt-3 mb-0">
+                  <div class="code-head">
+                    <span class="code-file">generated CSS</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+<pre><code id="flexCode">.container { }</code></pre>
+                </div>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> The two properties
+                  that cause most confusion are
+                  <code>justify-content</code> and <code>align-items</code>.
+                  <code>justify-content</code> works along the
+                  <em>main axis</em> and <code>align-items</code> across the
+                  <em>cross axis</em> &mdash; and which axis is which depends
+                  on <code>flex-direction</code>. Set the direction to
+                  <code>column</code> and you will see
+                  <code>justify-content</code> start moving items vertically
+                  instead of horizontally. That swap is the thing to
+                  internalise.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">flexbox.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">
+.container {
+  display: flex;
+
+  flex-direction: row;        
+  justify-content: center;    
+  align-items: center;        
+  flex-wrap: wrap;            
+  gap: 1rem;                  
+}
+
+
+.item {
+  flex-grow: 1;    
+  flex-shrink: 0;  
+  flex-basis: 200px;  
+  flex: 1 0 200px;    
+
+  align-self: flex-end;  
+}
+
+
+.centre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}</code></pre>
+            </div>
+
+            <h4>Where Flexbox is used on this site</h4>
+            <ul class="key-list">
+              <li>The <strong>navigation bar</strong> &mdash; brand on the
+                  left, links pushed right.</li>
+              <li>Each <strong>demo header</strong> &mdash; title on one side,
+                  tag on the other, via
+                  <code>justify-content: space-between</code>.</li>
+              <li>Every <strong>row of buttons</strong> in the demos, with
+                  <code>gap</code> and <code>flex-wrap</code> so they stack
+                  rather than overflow on a phone.</li>
+              <li>The <strong>to-do items</strong> in Section 5 &mdash;
+                  checkbox, flexible text, delete button.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-grid" aria-labelledby="grid-title">
+      <div class="shell">
+        <h2 id="grid-title">CSS Grid</h2>
+
+        <p class="measure">
+          Grid is for two dimensions at once: rows <em>and</em> columns. Where
+          Flexbox arranges items along a line, Grid defines a structure the
+          items are placed into, which makes it the right choice for page
+          layouts and any arrangement where things need to line up both across
+          and down.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">grid.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">.layout {
+  display: grid;
+
+  
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 72px;
+  gap: 0.6rem;
+}
+
+
+.header { grid-column: 1 / -1; }      
+.sidebar { grid-row: span 2; }        
+.main   { grid-column: span 3;
+          grid-row: span 2; }         
+
+
+.cards {
+  display: grid;
+  grid-template-columns:
+      repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+
+.page {
+  display: grid;
+  grid-template-areas:
+    "head head"
+    "side main"
+    "foot foot";
+}
+.page > header { grid-area: head; }</code></pre>
+            </div>
+
+            <table class="term-table">
+              <caption>Choosing between Flexbox and Grid.</caption>
+              <thead>
+                <tr><th scope="col">Use Flexbox when</th><th scope="col">Use Grid when</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Items sit in one line, row or column</td>
+                  <td>You need rows and columns together</td>
+                </tr>
+                <tr>
+                  <td>The content should decide the sizes</td>
+                  <td>The layout should decide the sizes</td>
+                </tr>
+                <tr>
+                  <td>Navigation bars, button rows, centring</td>
+                  <td>Page layouts, galleries, dashboards</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size: var(--step--1); color: var(--text-muted);">
+              They are not rivals. This site uses Grid for page-level structure
+              and Flexbox inside the components that sit in it, which is the
+              usual arrangement.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="demo-box">
+              <div class="demo-head">
+                <h3 class="demo-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Grid page layout
+                </h3>
+                <span class="demo-tag">Demo 3.3</span>
+              </div>
+
+              <div class="demo-body">
+                <div class="control-row">
+                  <button class="demo-btn demo-btn--primary" data-grid-cols="4" type="button">4 columns</button>
+                  <button class="demo-btn" data-grid-cols="3" type="button">3 columns</button>
+                  <button class="demo-btn" data-grid-cols="2" type="button">2 columns</button>
+                </div>
+
+                <div class="grid-stage" id="gridStage">
+                  <div class="grid-cell grid-cell--head">header &mdash; grid-column: 1 / -1</div>
+                  <div class="grid-cell grid-cell--side">sidebar<br>grid-row: span 2</div>
+                  <div class="grid-cell grid-cell--main">main content &mdash; span 3 columns, span 2 rows</div>
+                  <div class="grid-cell grid-cell--foot">footer &mdash; grid-column: 1 / -1</div>
+                </div>
+
+                <div class="code-wrap mt-3 mb-0">
+                  <div class="code-head">
+                    <span class="code-file">generated CSS</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+<pre><code id="gridCode">.layout { }</code></pre>
+                </div>
+              </div>
+
+              <div class="demo-note">
+                <p>
+                  <strong>What this demonstrates.</strong> A complete page
+                  layout &mdash; header, sidebar, main area, footer &mdash;
+                  built from one grid declaration and four placement rules. No
+                  floats, no absolute positioning, no wrapper
+                  <code>&lt;div&gt;</code>s to hold the columns. Changing the
+                  column count rearranges everything because each item's
+                  position is described relative to the grid rather than in
+                  fixed pixels.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block band" id="responsive" aria-labelledby="resp-title">
+      <div class="shell">
+        <h2 id="resp-title">Responsive design</h2>
+
+        <p class="measure">
+          Responsive design means one set of markup that rearranges itself to
+          suit the screen reading it, rather than separate mobile and desktop
+          sites. The approach taken throughout this portfolio is
+          <strong>mobile-first</strong>: the base rules describe the simplest,
+          narrowest layout, and <code>min-width</code> media queries add
+          complexity as there is room for it. Writing it the other way round
+          means fighting your own rules with overrides.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-7">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">responsive.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">
+.cards { display: grid; gap: 1rem; }
+
+
+@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+.cards-auto {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.fluid-type { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); }
+.shell      { width: min(100% - 2.5rem, 1180px); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important; }
+}
+@media (prefers-color-scheme: dark) {  }
+@media print { .site-nav { display: none; } }
+
+
+img { max-width: 100%; height: auto; }</code></pre>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <h4>How this site responds</h4>
+            <ul class="key-list">
+              <li><strong>Under 992px</strong> &mdash; the navigation collapses
+                  into a hamburger menu and the live HTML editor stacks its two
+                  panes vertically.</li>
+              <li><strong>Under 768px</strong> &mdash; the architecture diagram
+                  in Section 1 becomes a vertical stack and its arrows rotate
+                  90&deg; so the flow still reads correctly; the grid demo
+                  drops to two columns.</li>
+              <li><strong>Under 576px</strong> &mdash; demo headers stack,
+                  buttons stretch to full width so they are easy to tap, and
+                  code font size reduces.</li>
+              <li><strong>At every width</strong> &mdash; headings use
+                  <code>clamp()</code>, so type scales continuously rather than
+                  jumping at a breakpoint.</li>
+            </ul>
+
+            <div class="callout callout--ok">
+              <h4>How to check it</h4>
+              <p>
+                Open developer tools (F12), switch on the device toolbar
+                (Ctrl&nbsp;+&nbsp;Shift&nbsp;+&nbsp;M), and drag the width
+                across. Each of the changes listed above happens at the stated
+                point. Section&nbsp;4 adds a live readout of which breakpoint
+                you are currently in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section-block" id="demo-effects" aria-labelledby="fx-title">
+      <div class="shell">
+        <h2 id="fx-title">Hover effects and transitions</h2>
+
+        <p class="measure">
+          A transition tells the browser to animate a property instead of
+          jumping to its new value. The effect is small but it changes how a
+          page feels: hover states that fade in read as responsive, where
+          instant ones read as abrupt.
+        </p>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-8">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span class="code-file">transitions.css</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code data-lang="css">.card {
+  
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+}
+
+
+
+
+
+
+.btn:focus-visible { outline: 3px solid #4f46e5; }  
+.btn:active        { transform: translateY(1px); }  
+.btn:disabled      { opacity: 0.5; cursor: not-allowed; }</code></pre>
+            </div>
+
+            <div class="callout callout--warn">
+              <h4>Hover is not available everywhere</h4>
+              <p>
+                There is no pointer on a touchscreen, so a hover effect is
+                never the only way to reach something important. Every hover
+                effect on this site is decoration on top of a control that
+                already works by tap and by keyboard.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="bootstrap.html">Next: Section 4 &mdash; Bootstrap</a>
+          <a class="btn btn-ghost" href="html.html">Previous section</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+            <span class="brand-mark" aria-hidden="true">SK</span>
+            <span>Shusant Kandel</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: var(--step--1); max-width: 40ch;">
+            Junior full stack developer. This portfolio was designed and
+            built from scratch with HTML5, CSS3, Bootstrap 5 and vanilla
+            JavaScript.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Sections</h5>
+          <ul>
+            <li><a href="full-stack.html">1. Full Stack Development</a></li>
+            <li><a href="html.html">2. HTML</a></li>
+            <li><a href="css.html">3. CSS</a></li>
+            <li><a href="bootstrap.html">4. Bootstrap Framework</a></li>
+            <li><a href="javascript.html">5. JavaScript</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#what">What CSS is</a></li>
+            <li><a href="#methods">Inline, internal, external</a></li>
+            <li><a href="#demo-selectors">Selectors and specificity</a></li>
+            <li><a href="#colour">Colour and typography</a></li>
+            <li><a href="#demo-boxmodel">Box model</a></li>
+            <li><a href="#demo-flexbox">Flexbox</a></li>
+            <li><a href="#demo-grid">CSS Grid</a></li>
+            <li><a href="#responsive">Responsive design</a></li>
+            <li><a href="#demo-effects">Hover and transitions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span data-year>2026</span> Shusant Kandel &mdash; Junior Full Stack Developer</span>
+        <span>Built without a build step. View source on any page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>
